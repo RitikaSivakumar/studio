@@ -39,6 +39,7 @@ export default function DoctorDashboard() {
 
   if (!isMounted || !user || user.role !== 'DOCTOR') return null;
 
+  // Simulate patient profiles associated with appointments
   const patients = [
     { id: 'p1', name: 'Alex Johnson', age: 24, category: 'Student', phq9: 14, gad7: 12, status: 'Moderate' },
     { id: 'p2', name: 'Maria Garcia', age: 35, category: 'Employee', phq9: 18, gad7: 16, status: 'Severe' },
@@ -49,7 +50,7 @@ export default function DoctorDashboard() {
       id: Math.random().toString(36).substr(2, 9),
       doctorId: user.id,
       userId: patientId,
-      status: 'CONNECTED' // Direct to connected for simulation
+      status: 'CALLING' // Start as calling to notify user
     });
   };
 
@@ -62,7 +63,7 @@ export default function DoctorDashboard() {
         <header className="mb-12 flex flex-col md:flex-row justify-between items-start md:items-end gap-6 animate-in fade-in slide-in-from-left-4 duration-700">
           <div>
             <h1 className="text-5xl font-black font-headline mb-4 text-white">Clinical Workspace</h1>
-            <p className="text-muted-foreground text-lg font-light">Manage patient wellness, assessments, and secure consultations.</p>
+            <p className="text-muted-foreground text-lg font-light">Manage patient wellness, assessments, and initiate secure consultations.</p>
           </div>
           <div className="flex gap-4">
              <div className="p-6 glass-card rounded-3xl flex items-center gap-4">
@@ -75,8 +76,8 @@ export default function DoctorDashboard() {
             <div className="p-6 glass-card rounded-3xl flex items-center gap-4 border-primary/20">
               <Calendar className="h-8 w-8 text-primary" />
               <div>
-                <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold">Booked Today</p>
-                <p className="text-2xl font-black text-white">4</p>
+                <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold">Today's Sessions</p>
+                <p className="text-2xl font-black text-white">{appointments.filter(a => a.status === 'ACCEPTED').length}</p>
               </div>
             </div>
           </div>
@@ -88,18 +89,18 @@ export default function DoctorDashboard() {
               <CardHeader className="pt-8">
                 <CardTitle className="font-headline text-2xl text-white flex items-center gap-3">
                   <ClipboardList className="h-6 w-6 text-primary" />
-                  Appointment Requests
+                  Incoming Requests
                 </CardTitle>
               </CardHeader>
               <CardContent className="pb-8">
-                {appointments.length === 0 ? (
+                {appointments.filter(a => a.status === 'PENDING').length === 0 ? (
                   <div className="text-center py-12 text-muted-foreground/50 italic bg-white/5 rounded-2xl border border-dashed border-white/10">
                     <Info className="h-10 w-10 mx-auto mb-3 opacity-30" />
                     <p>No new requests available at the moment.</p>
                   </div>
                 ) : (
                   <div className="space-y-4">
-                    {appointments.map((app) => (
+                    {appointments.filter(a => a.status === 'PENDING').map((app) => (
                       <div key={app.id} className="flex items-center justify-between p-6 rounded-2xl bg-white/5 border border-white/5 hover:border-primary/20 transition-all group">
                         <div className="flex items-center gap-4">
                           <div className="h-12 w-12 bg-primary/20 text-primary rounded-xl flex items-center justify-center font-black text-xl">
@@ -107,24 +108,16 @@ export default function DoctorDashboard() {
                           </div>
                           <div>
                             <p className="font-bold text-white">Patient ID: {app.user_id.slice(0, 8)}</p>
-                            <p className="text-xs text-muted-foreground font-medium uppercase tracking-widest">{app.time_slot} • Urgent</p>
+                            <p className="text-xs text-muted-foreground font-medium uppercase tracking-widest">{app.time_slot} • Wellness Check</p>
                           </div>
                         </div>
                         <div className="flex items-center gap-3">
-                          {app.status === 'PENDING' ? (
-                            <>
-                              <Button variant="ghost" className="text-destructive hover:bg-destructive/10 rounded-xl" onClick={() => updateAppointment(app.id, 'REJECTED')}>
-                                <X className="h-5 w-5 mr-1" />
-                              </Button>
-                              <Button className="rounded-xl font-bold px-6 shadow-lg shadow-primary/20" onClick={() => updateAppointment(app.id, 'ACCEPTED')}>
-                                <Check className="h-5 w-5 mr-1" /> Accept
-                              </Button>
-                            </>
-                          ) : (
-                            <Badge variant={app.status === 'ACCEPTED' ? 'default' : 'destructive'} className="rounded-full px-4 py-1 text-[10px] font-black uppercase tracking-widest">
-                              {app.status}
-                            </Badge>
-                          )}
+                          <Button variant="ghost" className="text-destructive hover:bg-destructive/10 rounded-xl" onClick={() => updateAppointment(app.id, 'REJECTED')}>
+                            <X className="h-5 w-5 mr-1" />
+                          </Button>
+                          <Button className="rounded-xl font-bold px-6 shadow-lg shadow-primary/20" onClick={() => updateAppointment(app.id, 'ACCEPTED')}>
+                            <Check className="h-5 w-5 mr-1" /> Accept
+                          </Button>
                         </div>
                       </div>
                     ))}
@@ -135,7 +128,7 @@ export default function DoctorDashboard() {
 
             <Card className="glass-card border-none rounded-3xl overflow-hidden shadow-2xl">
               <CardHeader className="pt-8">
-                <CardTitle className="font-headline text-2xl text-white">Patient Clinical History</CardTitle>
+                <CardTitle className="font-headline text-2xl text-white">Patient Record System</CardTitle>
               </CardHeader>
               <CardContent className="pb-8">
                 <Table>
@@ -162,7 +155,7 @@ export default function DoctorDashboard() {
                           </span>
                         </TableCell>
                         <TableCell className="text-right">
-                          <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-white">View</Button>
+                          <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-white">Profile</Button>
                         </TableCell>
                       </TableRow>
                     ))}
@@ -175,7 +168,7 @@ export default function DoctorDashboard() {
           <div className="space-y-8">
             <Card className="glass-card border-2 border-primary/20 rounded-3xl overflow-hidden shadow-[0_0_50px_rgba(59,130,246,0.15)] sticky top-32">
               <CardHeader className="pt-8">
-                <CardTitle className="text-xl font-headline text-white">Focused Insight</CardTitle>
+                <CardTitle className="text-xl font-headline text-white">Clinical Insights</CardTitle>
               </CardHeader>
               <CardContent className="pb-8">
                 {selectedPatient ? (
@@ -200,9 +193,9 @@ export default function DoctorDashboard() {
                     </div>
 
                     <div className="space-y-3">
-                      <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Clinical Memo</p>
+                      <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Session Memo</p>
                       <div className="text-sm font-light leading-relaxed text-muted-foreground/80 bg-white/5 p-5 rounded-2xl border border-white/5">
-                        Last session indicated improvement in sleep patterns but continued social anxiety during work hours. Flagged for follow-up session.
+                        Patient showing improved PHQ scores. Recommend continuation of current routine.
                       </div>
                     </div>
 
@@ -211,7 +204,7 @@ export default function DoctorDashboard() {
                         className="w-full h-14 rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground font-black text-lg shadow-xl shadow-primary/20 group"
                         onClick={() => handleStartCall(selectedPatient.id)}
                       >
-                        <Video className="mr-3 h-6 w-6 group-hover:scale-110 transition-transform" /> Start Session
+                        <Video className="mr-3 h-6 w-6 group-hover:scale-110 transition-transform" /> Connect Now
                       </Button>
                       <Button variant="outline" className="w-full h-12 rounded-2xl border-white/10 text-muted-foreground hover:text-white hover:bg-white/5 font-bold">
                         <MessageSquare className="mr-2 h-4 w-4" /> Secure Chat
@@ -221,7 +214,7 @@ export default function DoctorDashboard() {
                 ) : (
                   <div className="text-center py-20 text-muted-foreground/40 italic font-light">
                     <Users className="h-12 w-12 mx-auto mb-4 opacity-10" />
-                    <p>Select a patient record to initiate consultation or view clinical insights.</p>
+                    <p>Select a patient record to initiate a secure consultation or view deep clinical insights.</p>
                   </div>
                 )}
               </CardContent>

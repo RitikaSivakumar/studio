@@ -108,8 +108,8 @@ const useStore = create<AppState>()(
       ],
       medications: [],
       communityPosts: [
-        { id: '1', anonymous_id: 'User-99', title: 'Feeling overwhelmed', content: 'Lately exams are stressing me out...', timestamp: new Date().toISOString() },
-        { id: '2', anonymous_id: 'User-42', title: 'New job anxiety', content: 'Starting a new role tomorrow and I can\'t sleep.', timestamp: new Date().toISOString() }
+        { id: '1', anonymous_id: 'Sugam-9921', title: 'Feeling overwhelmed', content: 'Lately exams are stressing me out. Anyone else feel the pressure?', timestamp: new Date().toISOString() },
+        { id: '2', anonymous_id: 'Sugam-4281', title: 'New role anxiety', content: 'Starting as a lead tomorrow. Imposter syndrome is hitting hard.', timestamp: new Date().toISOString() }
       ],
       setUser: (user) => set({ user }),
       addAssessment: (a) => set((state) => ({ assessments: [a, ...state.assessments] })),
@@ -128,7 +128,7 @@ const useStore = create<AppState>()(
         medications: state.medications.map(m => m.id === id ? { ...m, taken: !m.taken } : m)
       })),
     }),
-    { name: 'sugam-wellness-v2-storage' }
+    { name: 'sugam-wellness-v2-storage-final' }
   )
 );
 

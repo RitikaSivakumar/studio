@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect } from 'react';
@@ -14,7 +15,7 @@ import { useRouter } from 'next/navigation';
 
 const MOCK_DOCTORS = [
   {
-    id: 'd1',
+    id: 'doctor1',
     name: 'Dr. Sarah Mitchell',
     specialization: 'Clinical Psychologist',
     experience: '12 Years',
@@ -23,7 +24,7 @@ const MOCK_DOCTORS = [
     rating: 4.9
   },
   {
-    id: 'd2',
+    id: 'doctor2',
     name: 'Dr. James Wilson',
     specialization: 'Cognitive Behavioral Therapist',
     experience: '8 Years',
@@ -32,7 +33,7 @@ const MOCK_DOCTORS = [
     rating: 4.8
   },
   {
-    id: 'd3',
+    id: 'doctor3',
     name: 'Dr. Emily Chen',
     specialization: 'Child & Adolescent Specialist',
     experience: '15 Years',
@@ -87,50 +88,56 @@ export default function DoctorBookingPage() {
     <div className="min-h-screen bg-background">
       <Navbar />
       <main className="max-w-6xl mx-auto px-6 py-10">
-        <header className="mb-10 text-center">
-          <h1 className="text-3xl font-bold font-headline text-primary mb-2">Connect with Professionals</h1>
-          <p className="text-muted-foreground">Schedule a session with our verified clinical psychologists and therapists.</p>
+        <header className="mb-12 flex flex-col md:flex-row justify-between items-end gap-6 animate-in slide-in-from-left-4 duration-700">
+          <div>
+            <h1 className="text-5xl font-black font-headline text-white tracking-tight">Professional Sanctuary</h1>
+            <p className="text-muted-foreground text-lg mt-2">Connect with verified clinical psychologists for immediate support.</p>
+          </div>
         </header>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {MOCK_DOCTORS.map((doc) => (
-            <Card key={doc.id} className="border-none shadow-sm hover:shadow-xl transition-all group overflow-hidden">
-              <div className="h-48 overflow-hidden">
-                <img src={doc.image} alt={doc.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-ai-hint="doctor psychologist" />
+            <Card key={doc.id} className="glass-card border-none shadow-xl hover:-translate-y-2 transition-all group overflow-hidden rounded-[2.5rem]">
+              <div className="h-56 overflow-hidden relative">
+                <img src={doc.image} alt={doc.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-ai-hint="doctor psychologist" />
+                <div className="absolute inset-0 bg-gradient-to-t from-background/90 to-transparent" />
               </div>
-              <CardHeader className="relative pt-0 -mt-10">
-                <Avatar className="h-20 w-20 border-4 border-white shadow-lg">
+              <CardHeader className="relative pt-0 -mt-12">
+                <Avatar className="h-24 w-24 border-4 border-primary/20 shadow-2xl">
                   <AvatarImage src={doc.image} />
-                  <AvatarFallback>{doc.name[0]}</AvatarFallback>
+                  <AvatarFallback className="bg-primary/20 text-primary font-black text-2xl">{doc.name[0]}</AvatarFallback>
                 </Avatar>
                 <div className="pt-4">
-                  <CardTitle className="text-xl font-headline">{doc.name}</CardTitle>
-                  <CardDescription className="font-medium text-primary">{doc.specialization}</CardDescription>
+                  <CardTitle className="text-2xl font-black font-headline text-white">{doc.name}</CardTitle>
+                  <CardDescription className="font-bold text-primary uppercase tracking-widest text-xs mt-1">{doc.specialization}</CardDescription>
                 </div>
               </CardHeader>
               <CardContent className="space-y-4">
-                <div className="flex items-center gap-4 text-sm">
-                  <div className="flex items-center gap-1 text-amber-500">
-                    <Star className="h-4 w-4 fill-current" />
-                    <span className="font-bold">{doc.rating}</span>
+                <div className="flex items-center gap-6">
+                  <div className="flex items-center gap-1.5 text-amber-500">
+                    <Star className="h-5 w-5 fill-current" />
+                    <span className="font-black text-lg">{doc.rating}</span>
                   </div>
-                  <div className="flex items-center gap-1 text-muted-foreground">
-                    <Clock className="h-4 w-4" />
-                    <span>{doc.experience} exp.</span>
+                  <div className="flex items-center gap-1.5 text-muted-foreground">
+                    <Clock className="h-5 w-5" />
+                    <span className="font-bold text-sm uppercase tracking-wider">{doc.experience} exp.</span>
                   </div>
                 </div>
-                <div className="flex flex-wrap gap-2">
-                  {doc.slots.map(s => (
-                    <Badge key={s} variant="secondary" className="font-normal">{s}</Badge>
-                  ))}
+                <div className="space-y-2">
+                  <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest">Available Today</p>
+                  <div className="flex flex-wrap gap-2">
+                    {doc.slots.map(s => (
+                      <Badge key={s} variant="secondary" className="bg-white/5 text-white/70 hover:bg-primary/20 font-bold border-none px-3 py-1">{s}</Badge>
+                    ))}
+                  </div>
                 </div>
               </CardContent>
-              <CardFooter className="border-t pt-4">
-                <Button className="w-full rounded-xl" onClick={() => {
+              <CardFooter className="pt-6 border-t border-white/5">
+                <Button className="w-full h-14 rounded-2xl bg-primary hover:bg-primary/90 text-white font-black text-lg shadow-xl shadow-primary/20" onClick={() => {
                   setSelectedDoctor(doc);
                   setIsConfirming(true);
                 }}>
-                  Book Consultation <ChevronRight className="ml-2 h-4 w-4" />
+                  Request Booking <ChevronRight className="ml-2 h-5 w-5" />
                 </Button>
               </CardFooter>
             </Card>
@@ -138,29 +145,33 @@ export default function DoctorBookingPage() {
         </div>
 
         <Dialog open={isConfirming} onOpenChange={setIsConfirming}>
-          <DialogContent>
+          <DialogContent className="glass-card border-primary/20">
             {isSuccess ? (
-              <div className="py-10 text-center space-y-4">
-                <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto">
-                  <Check className="h-8 w-8" />
+              <div className="py-12 text-center space-y-6 animate-in zoom-in-95 duration-500">
+                <div className="w-20 h-20 bg-emerald-500/20 text-emerald-400 rounded-3xl flex items-center justify-center mx-auto border border-emerald-500/30">
+                  <Check className="h-10 w-10" />
                 </div>
-                <h3 className="text-2xl font-bold font-headline">Request Sent!</h3>
-                <p className="text-muted-foreground">Your appointment request with {selectedDoctor?.name} is pending review.</p>
+                <div>
+                  <h3 className="text-3xl font-black font-headline text-white">Request Sent!</h3>
+                  <p className="text-muted-foreground mt-2">Your consultation request with {selectedDoctor?.name} is being prioritized.</p>
+                </div>
               </div>
             ) : (
               <>
                 <DialogHeader>
-                  <DialogTitle>Confirm Appointment</DialogTitle>
-                  <DialogDescription>Select an available time slot for your consultation with {selectedDoctor?.name}.</DialogDescription>
+                  <DialogTitle className="text-2xl font-black font-headline text-white">Confirm Consultation</DialogTitle>
+                  <DialogDescription className="text-muted-foreground">Select an available time slot for your secure session with {selectedDoctor?.name}.</DialogDescription>
                 </DialogHeader>
-                <div className="py-6 space-y-4">
-                  <Label>Available Slots for Today</Label>
-                  <div className="grid grid-cols-2 gap-3">
+                <div className="py-8 space-y-6">
+                  <Label className="text-white font-bold uppercase text-[10px] tracking-widest">Choose Your Slot</Label>
+                  <div className="grid grid-cols-2 gap-4">
                     {selectedDoctor?.slots.map((s: string) => (
                       <Button
                         key={s}
                         variant={selectedSlot === s ? 'default' : 'outline'}
-                        className="rounded-xl"
+                        className={`h-14 rounded-2xl font-bold transition-all ${
+                          selectedSlot === s ? 'bg-primary border-none text-white' : 'bg-white/5 border-white/10 text-muted-foreground hover:bg-primary/10'
+                        }`}
                         onClick={() => setSelectedSlot(s)}
                       >
                         {s}
@@ -168,9 +179,9 @@ export default function DoctorBookingPage() {
                     ))}
                   </div>
                 </div>
-                <DialogFooter>
-                  <Button variant="ghost" onClick={() => setIsConfirming(false)}>Cancel</Button>
-                  <Button disabled={!selectedSlot} onClick={handleBooking}>Confirm Booking</Button>
+                <DialogFooter className="gap-3">
+                  <Button variant="ghost" className="h-12 rounded-xl text-muted-foreground hover:text-white" onClick={() => setIsConfirming(false)}>Cancel</Button>
+                  <Button disabled={!selectedSlot} className="h-12 px-8 rounded-xl bg-primary hover:bg-primary/90 font-black" onClick={handleBooking}>Confirm & Send Request</Button>
                 </DialogFooter>
               </>
             )}
