@@ -21,11 +21,11 @@ interface AuthModalProps {
 
 // Pre-defined credentials for testing/demo
 const PREDEFINED_USERS = [
-  { email: 'user@yugam.com', password: 'password123', role: 'USER', name: 'Alex' },
+  { email: 'user@sugam.com', password: 'password123', role: 'USER', name: 'Alex' },
   { email: 'doctor1@gmail.com', password: 'doctor1', role: 'DOCTOR', name: 'Dr. Sarah Mitchell' },
   { email: 'doctor2@gmail.com', password: 'doctor2', role: 'DOCTOR', name: 'Dr. James Wilson' },
   { email: 'doctor3@gmail.com', password: 'doctor3', role: 'DOCTOR', name: 'Dr. Emily Chen' },
-  { email: 'ngo@yugam.com', password: 'password123', role: 'NGO', name: 'Wellness NGO' },
+  { email: 'ngo@sugam.com', password: 'password123', role: 'NGO', name: 'Wellness NGO' },
 ];
 
 export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
@@ -63,7 +63,7 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
           id: Math.random().toString(36).substr(2, 9),
           name: found.name,
           email: found.email,
-          anonymous_id: `Yugam-${Math.floor(1000 + Math.random() * 9000)}`,
+          anonymous_id: `Sugam-${Math.floor(1000 + Math.random() * 9000)}`,
           age: 25,
           gender: 'Other',
           category: 'Student',
@@ -89,7 +89,7 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
       id: Math.random().toString(36).substr(2, 9),
       name: formData.name || 'User Name',
       email: formData.email,
-      anonymous_id: `Yugam-${Math.floor(1000 + Math.random() * 9000)}`,
+      anonymous_id: `Sugam-${Math.floor(1000 + Math.random() * 9000)}`,
       age: calculateAge(formData.dob),
       gender: formData.gender,
       category: formData.category,
@@ -118,7 +118,7 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="sm:max-w-[500px]">
         <DialogHeader>
-          <DialogTitle className="text-2xl font-headline text-primary">Welcome to Yugam</DialogTitle>
+          <DialogTitle className="text-2xl font-headline text-primary">Welcome to Sugam</DialogTitle>
           <DialogDescription>
             Secure access for psychological wellness and community support.
           </DialogDescription>

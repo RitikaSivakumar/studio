@@ -1,48 +1,47 @@
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    /* Pale Lavender Background #F2F0F4 */
-    --background: 264 15% 95%;
-    --foreground: 264 40% 10%;
+    /* Soft Blue Background #F8FAFC */
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
     
     --card: 0 0% 100%;
-    --card-foreground: 264 40% 10%;
+    --card-foreground: 222 47% 11%;
     
     --popover: 0 0% 100%;
-    --popover-foreground: 264 40% 10%;
+    --popover-foreground: 222 47% 11%;
     
-    /* Deep Muted Lavender #583D8F */
-    --primary: 260 40% 40%;
-    --primary-foreground: 264 15% 98%;
+    /* Deep Professional Blue #2563EB */
+    --primary: 221 83% 53%;
+    --primary-foreground: 210 40% 98%;
     
-    --secondary: 264 15% 90%;
-    --secondary-foreground: 264 40% 20%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
     
-    --muted: 264 10% 90%;
-    --muted-foreground: 264 10% 40%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
     
-    /* Moderate Indigo-Blue #5C71D6 */
-    --accent: 230 60% 60%;
-    --accent-foreground: 264 15% 98%;
+    /* Bright Accent Blue #3B82F6 */
+    --accent: 217 91% 60%;
+    --accent-foreground: 210 40% 98%;
     
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
     
-    --border: 264 10% 85%;
-    --input: 264 10% 85%;
-    --ring: 260 40% 40%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 221 83% 53%;
     
     --radius: 0.75rem;
 
-    --chart-1: 260 40% 40%;
-    --chart-2: 230 60% 60%;
-    --chart-3: 180 50% 45%;
-    --chart-4: 40 80% 60%;
-    --chart-5: 10 70% 60%;
+    --chart-1: 221 83% 53%;
+    --chart-2: 217 91% 60%;
+    --chart-3: 199 89% 48%;
+    --chart-4: 200 80% 60%;
+    --chart-5: 210 40% 96%;
   }
 }
 

@@ -26,7 +26,7 @@ export default function Home() {
       <div className="max-w-4xl w-full text-center mb-12 animate-in fade-in slide-in-from-top-4 duration-700">
         <div className="flex items-center justify-center gap-2 mb-4">
           <Sparkles className="h-12 w-12 text-primary" />
-          <h1 className="text-6xl font-bold tracking-tight text-primary font-headline">Yugam</h1>
+          <h1 className="text-6xl font-bold tracking-tight text-primary font-headline">Sugam</h1>
         </div>
         <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
           Your holistic sanctuary for psychological wellness. Enter your private space to begin your journey.
@@ -59,7 +59,7 @@ export default function Home() {
 
       <footer className="mt-16 text-sm text-muted-foreground flex flex-col items-center gap-2">
         <div className="flex items-center gap-4">
-          <span>© 2024 Yugam</span>
+          <span>© 2024 Sugam</span>
           <span className="w-1 h-1 bg-muted-foreground rounded-full"></span>
           <span>Secure & Anonymous</span>
         </div>

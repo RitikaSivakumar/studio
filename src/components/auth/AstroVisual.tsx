@@ -33,7 +33,7 @@ export default function AstroVisual() {
       ))}
       
       {/* Central Nebula Effect */}
-      <div className="absolute inset-0 bg-gradient-to-tr from-purple-500/20 via-blue-500/10 to-transparent blur-3xl rounded-full scale-150 animate-pulse" />
+      <div className="absolute inset-0 bg-gradient-to-tr from-blue-500/20 via-cyan-500/10 to-transparent blur-3xl rounded-full scale-150 animate-pulse" />
       
       {/* Moving Galaxy Orbit */}
       <div className="absolute w-40 h-40 border border-white/10 rounded-full animate-orbit" />
@@ -45,7 +45,7 @@ export default function AstroVisual() {
         </div>
         <h2 className="text-3xl font-bold text-white font-headline">Registration Successful!</h2>
         <p className="text-slate-300 max-w-sm mx-auto">
-          "The stars are aligned for your wellness journey. Welcome to Yugam."
+          "The stars are aligned for your wellness journey. Welcome to Sugam."
         </p>
         <div className="pt-4">
           <div className="h-1 w-full bg-slate-800 rounded-full overflow-hidden">

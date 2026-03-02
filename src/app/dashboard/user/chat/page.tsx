@@ -40,7 +40,7 @@ export default function ChatPage() {
   const { user } = useStore();
   const router = useRouter();
   const [messages, setMessages] = useState<Message[]>([
-    { role: 'assistant', content: 'Hello, I am Yugam AI. I am here to listen and support you. How are you feeling today?' }
+    { role: 'assistant', content: 'Hello, I am Sugam AI. I am here to listen and support you. How are you feeling today?' }
   ]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -217,7 +217,7 @@ export default function ChatPage() {
       <main className="flex-1 max-w-5xl w-full mx-auto p-4 md:p-6 flex flex-col gap-6">
         <header className="flex justify-between items-center">
           <div>
-            <h1 className="text-2xl font-bold font-headline text-primary">Yugam AI Support</h1>
+            <h1 className="text-2xl font-bold font-headline text-primary">Sugam AI Support</h1>
             <p className="text-sm text-muted-foreground">Speak or type your thoughts freely.</p>
           </div>
           <div className="flex items-center gap-3">
@@ -280,7 +280,7 @@ export default function ChatPage() {
                   <div className="flex justify-start">
                     <div className="bg-muted/30 p-4 rounded-2xl rounded-tl-none animate-pulse text-sm text-muted-foreground flex items-center gap-2">
                       <Volume2 className="h-4 w-4 animate-bounce" />
-                      Yugam is processing your words...
+                      Sugam is processing your words...
                     </div>
                   </div>
                 )}
@@ -290,7 +290,7 @@ export default function ChatPage() {
             <div className="p-4 border-t bg-white">
               <div className="flex gap-2 items-center">
                 <Input 
-                  placeholder={isListening ? "Listening to you..." : "Type or speak to Yugam..."}
+                  placeholder={isListening ? "Listening to you..." : "Type or speak to Sugam..."}
                   className="flex-1 border-none bg-muted/30 focus-visible:ring-1 focus-visible:ring-primary h-12 rounded-xl"
                   value={input}
                   onChange={(e) => setInput(e.target.value)}

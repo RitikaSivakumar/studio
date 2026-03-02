@@ -2,7 +2,7 @@ import type {Metadata} from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Yugam - Psychological Wellness',
+  title: 'Sugam - Psychological Wellness',
   description: 'Your holistic sanctuary for psychological wellness.',
 };
 

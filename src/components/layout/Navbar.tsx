@@ -40,7 +40,7 @@ export default function Navbar() {
         <div className="flex items-center gap-8">
           <div className="flex items-center gap-2 cursor-pointer" onClick={() => router.push(`/dashboard/${user.role.toLowerCase()}`)}>
             <Sparkles className="h-6 w-6 text-primary" />
-            <span className="font-bold text-xl text-primary font-headline">Yugam</span>
+            <span className="font-bold text-xl text-primary font-headline">Sugam</span>
           </div>
           
           <div className="hidden md:flex items-center gap-4">
