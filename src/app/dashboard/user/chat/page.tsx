@@ -2,7 +2,8 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import Navbar from '@/components/layout/Navbar';
-import { Card, CardContent, ScrollArea } from '@/components/ui/scroll-area';
+import { Card, CardContent } from '@/components/ui/card';
+import { ScrollArea } from '@/components/ui/scroll-area';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Send, Mic, Camera, User, Sparkles, Smile, CloudRain, Zap, ShieldAlert, Meh, X, CameraOff, MicOff } from 'lucide-react';
@@ -228,7 +229,7 @@ export default function ChatPage() {
                 {isLoading && (
                   <div className="flex justify-start">
                     <div className="bg-muted/30 p-4 rounded-2xl rounded-tl-none animate-pulse text-sm text-muted-foreground">
-                      ZenithMind is sensing your emotions...
+                      Yugam AI is sensing your emotions...
                     </div>
                   </div>
                 )}
