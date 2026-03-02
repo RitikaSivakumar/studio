@@ -1,0 +1,66 @@
+export const complianceTasks = [
+    {
+      id: 1,
+      compliance: 'TDS/TCS Challan Payment',
+      dueDate: '7th of every month',
+      status: 'Completed',
+      remarks: 'Approved',
+    },
+    {
+      id: 2,
+      compliance: 'GSTR-1 Filing',
+      dueDate: '11th of every month',
+      status: 'Pending',
+      remarks: 'Awaiting submission',
+    },
+    {
+      id: 3,
+      compliance: 'PF & ESI Payment',
+      dueDate: '15th of every month',
+      status: 'Pending',
+      remarks: 'To be completed',
+    },
+    {
+      id: 4,
+      compliance: 'GSTR-3B Filing',
+      dueDate: '20th of every month',
+      status: 'Work In Progress',
+      remarks: 'Yet to complete challan',
+    },
+    {
+      id: 5,
+      compliance: 'Quarter 1 TDS Filing',
+      dueDate: '31st July',
+      status: 'Completed',
+      remarks: 'Approved',
+    },
+    {
+      id: 6,
+      compliance: 'Quarter 2 TDS Filing',
+      dueDate: '30th September',
+      status: 'Pending',
+      remarks: 'CEO Review',
+    },
+    {
+      id: 7,
+      compliance: 'Quarter 3 TDS Filing',
+      dueDate: '31st January',
+      status: 'Work In Progress',
+      remarks: 'Accountant Review',
+    },
+    {
+      id: 8,
+      compliance: 'Quarter 4 TDS Filing',
+      dueDate: '31st May',
+      status: 'Work In Progress',
+      remarks: 'Pending Approval',
+    },
+    {
+      id: 9,
+      compliance: 'GST Annual Return (9 & 9C)',
+      dueDate: '31st December',
+      status: 'Pending',
+      remarks: '-',
+    },
+  ];
+  
