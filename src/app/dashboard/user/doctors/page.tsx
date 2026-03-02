@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Navbar from '@/components/layout/Navbar';
 import { Card, CardHeader, CardTitle, CardContent, CardFooter, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -10,6 +10,8 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useStore } from '@/lib/store';
 import { Calendar, Clock, Star, MapPin, ChevronRight, Check } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
+import { Label } from '@/components/ui/label';
+import { useRouter } from 'next/navigation';
 
 const MOCK_DOCTORS = [
   {
@@ -43,17 +45,26 @@ const MOCK_DOCTORS = [
 
 export default function DoctorBookingPage() {
   const { user, addAppointment } = useStore();
+  const router = useRouter();
   const [selectedDoctor, setSelectedDoctor] = useState<any>(null);
   const [selectedSlot, setSelectedSlot] = useState('');
   const [isConfirming, setIsConfirming] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+    if (!user) {
+      router.push('/');
+    }
+  }, [user, router]);
 
   const handleBooking = () => {
-    if (!selectedSlot) return;
+    if (!selectedSlot || !user) return;
     
     addAppointment({
       id: Math.random().toString(36).substr(2, 9),
-      user_id: user?.id!,
+      user_id: user.id,
       doctor_id: selectedDoctor.id,
       time_slot: selectedSlot,
       status: 'PENDING'
@@ -67,6 +78,8 @@ export default function DoctorBookingPage() {
       setSelectedSlot('');
     }, 2000);
   };
+
+  if (!isMounted || !user) return null;
 
   return (
     <div className="min-h-screen bg-background">
