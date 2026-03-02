@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useEffect, useState } from 'react';
@@ -14,12 +15,15 @@ import {
   TrendingUp, 
   Baby,
   ArrowRight,
-  Sparkles
+  Sparkles,
+  Video,
+  PhoneCall
 } from 'lucide-react';
 import Navbar from '@/components/layout/Navbar';
+import ConsultationRoom from '@/components/shared/ConsultationRoom';
 
 export default function UserDashboard() {
-  const { user } = useStore();
+  const { user, activeCall, setActiveCall } = useStore();
   const router = useRouter();
   const [isMounted, setIsMounted] = useState(false);
 
@@ -36,6 +40,12 @@ export default function UserDashboard() {
   if (!isMounted || !user) {
     return null;
   }
+
+  const handleJoinCall = () => {
+    if (activeCall) {
+      setActiveCall({ ...activeCall, status: 'CONNECTED' });
+    }
+  };
 
   const mainActions = [
     {
@@ -79,8 +89,40 @@ export default function UserDashboard() {
     <div className="min-h-screen bg-background relative">
       <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-transparent to-transparent pointer-events-none" />
       <Navbar />
+      <ConsultationRoom />
       
       <main className="max-w-7xl mx-auto px-6 py-12 relative z-10">
+        
+        {/* Incoming Call Alert */}
+        {activeCall && activeCall.status === 'CALLING' && (
+          <div className="mb-12 animate-in slide-in-from-top-4 duration-500">
+            <Card className="glass-card border-2 border-primary/50 shadow-[0_0_50px_rgba(59,130,246,0.3)] bg-primary/10 overflow-hidden">
+              <div className="p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div className="flex items-center gap-6">
+                  <div className="relative">
+                    <div className="h-16 w-16 bg-primary rounded-3xl flex items-center justify-center animate-pulse">
+                      <PhoneCall className="h-8 w-8 text-white" />
+                    </div>
+                    <div className="absolute -top-1 -right-1 h-4 w-4 bg-emerald-500 rounded-full border-2 border-background" />
+                  </div>
+                  <div>
+                    <h2 className="text-2xl font-black font-headline text-white">Your Doctor is Calling</h2>
+                    <p className="text-primary font-bold uppercase tracking-widest text-xs mt-1">Ready for your secure consultation</p>
+                  </div>
+                </div>
+                <div className="flex gap-4">
+                  <Button variant="ghost" className="text-white hover:bg-white/10 rounded-2xl h-14 px-8 font-bold" onClick={() => setActiveCall(null)}>
+                    Decline
+                  </Button>
+                  <Button className="bg-primary hover:bg-primary/90 text-white rounded-2xl h-14 px-10 font-black text-lg shadow-xl shadow-primary/20" onClick={handleJoinCall}>
+                    Join Consultation
+                  </Button>
+                </div>
+              </div>
+            </Card>
+          </div>
+        )}
+
         <header className="mb-12 flex flex-col md:flex-row justify-between items-end gap-6 animate-in fade-in slide-in-from-left-4 duration-700">
           <div>
             <h1 className="text-5xl font-black font-headline mb-4 text-white">

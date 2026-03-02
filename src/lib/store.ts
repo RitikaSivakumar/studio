@@ -50,12 +50,20 @@ export interface CommunityPost {
   timestamp: string;
 }
 
+export interface ActiveCall {
+  id: string;
+  doctorId: string;
+  userId: string;
+  status: 'CALLING' | 'CONNECTED' | 'ENDED';
+}
+
 interface AppState {
   user: UserProfile | null;
   assessments: Assessment[];
   diary: DiaryEntry[];
   appointments: Appointment[];
   communityPosts: CommunityPost[];
+  activeCall: ActiveCall | null;
   
   setUser: (user: UserProfile | null) => void;
   addAssessment: (a: Assessment) => void;
@@ -63,9 +71,9 @@ interface AppState {
   addAppointment: (app: Appointment) => void;
   updateAppointment: (id: string, status: 'ACCEPTED' | 'REJECTED') => void;
   addPost: (p: CommunityPost) => void;
+  setActiveCall: (call: ActiveCall | null) => void;
 }
 
-// Simple in-memory mock store
 const useStore = create<AppState>()(
   persist(
     (set) => ({
@@ -73,6 +81,7 @@ const useStore = create<AppState>()(
       assessments: [],
       diary: [],
       appointments: [],
+      activeCall: null,
       communityPosts: [
         { id: '1', anonymous_id: 'User-99', title: 'Feeling overwhelmed', content: 'Lately exams are stressing me out...', timestamp: new Date().toISOString() },
         { id: '2', anonymous_id: 'User-42', title: 'New job anxiety', content: 'Starting a new role tomorrow and I can\'t sleep.', timestamp: new Date().toISOString() }
@@ -85,8 +94,9 @@ const useStore = create<AppState>()(
         appointments: state.appointments.map(a => a.id === id ? { ...a, status } : a)
       })),
       addPost: (p) => set((state) => ({ communityPosts: [p, ...state.communityPosts] })),
+      setActiveCall: (call) => set({ activeCall: call }),
     }),
-    { name: 'zenith-mind-storage' }
+    { name: 'sugam-wellness-storage' }
   )
 );
 
