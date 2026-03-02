@@ -1,4 +1,3 @@
-
 'use client';
 
 import * as React from 'react';
@@ -14,7 +13,8 @@ import {
   Calendar,
   Settings,
   ShieldCheck,
-  Sparkles
+  Sparkles,
+  ChevronRight
 } from 'lucide-react';
 
 import {
@@ -31,7 +31,7 @@ import {
 } from '@/components/ui/sidebar';
 import { useStore } from '@/lib/store';
 import { useRouter, usePathname } from 'next/navigation';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 
 export function AppSidebar() {
   const { user } = useStore();
@@ -64,39 +64,44 @@ export function AppSidebar() {
   const currentFeatures = user.role === 'USER' ? userFeatures : user.role === 'DOCTOR' ? doctorFeatures : ngoFeatures;
 
   return (
-    <Sidebar className="border-r border-white/5 bg-slate-950/50 backdrop-blur-xl">
-      <SidebarHeader className="h-20 flex items-center px-6 border-b border-white/5">
+    <Sidebar className="border-r border-white/5 bg-black/40 backdrop-blur-3xl w-72">
+      <SidebarHeader className="h-28 flex flex-col justify-center px-8">
         <div 
-          className="flex items-center gap-3 cursor-pointer group" 
+          className="flex items-center gap-4 cursor-pointer group" 
           onClick={() => router.push(`/dashboard/${user.role.toLowerCase()}`)}
         >
-          <div className="p-2 bg-primary/10 rounded-xl group-hover:bg-primary/20 transition-all">
+          <div className="p-3 bg-primary/20 rounded-2xl group-hover:bg-primary/30 transition-all border border-primary/20 shadow-[0_0_20px_rgba(59,130,246,0.2)]">
             <Sparkles className="h-6 w-6 text-primary" />
           </div>
-          <span className="font-black text-2xl text-white font-headline tracking-tighter">Sugam</span>
+          <div>
+            <span className="font-black text-3xl text-white font-headline tracking-tighter block">Sugam</span>
+            <span className="text-[10px] uppercase tracking-[0.3em] text-primary/60 font-bold">Sanctuary</span>
+          </div>
         </div>
       </SidebarHeader>
-      <SidebarContent>
+
+      <SidebarContent className="px-4">
         <SidebarGroup>
-          <SidebarGroupLabel className="px-6 text-[10px] font-black uppercase tracking-widest text-muted-foreground/50 mb-2">
-            Sanctuary Features
+          <SidebarGroupLabel className="px-4 text-[10px] font-black uppercase tracking-[0.2em] text-white/30 mb-4">
+            Navigation Hub
           </SidebarGroupLabel>
           <SidebarGroupContent>
-            <SidebarMenu className="px-3 gap-1">
+            <SidebarMenu className="gap-2">
               {currentFeatures.map((item) => (
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton 
                     asChild 
                     isActive={pathname === item.link}
-                    className={`h-12 rounded-xl px-4 transition-all ${
+                    className={`h-14 rounded-2xl px-5 transition-all group/btn ${
                       pathname === item.link 
-                        ? 'bg-primary/10 text-primary border border-primary/20 shadow-[0_0_20px_rgba(59,130,246,0.1)]' 
-                        : 'text-muted-foreground hover:bg-white/5 hover:text-white'
+                        ? 'bg-primary text-white shadow-[0_0_30px_rgba(59,130,246,0.3)] border-none scale-[1.02]' 
+                        : 'text-muted-foreground hover:bg-white/5 hover:text-white border border-transparent'
                     }`}
                   >
                     <a href={item.link} onClick={(e) => { e.preventDefault(); router.push(item.link); }}>
-                      <item.icon className="h-5 w-5" />
-                      <span className="font-bold">{item.title}</span>
+                      <item.icon className={`h-5 w-5 ${pathname === item.link ? 'text-white' : 'text-primary/70 group-hover/btn:text-primary transition-colors'}`} />
+                      <span className="font-bold text-base flex-1">{item.title}</span>
+                      {pathname === item.link && <ChevronRight className="h-4 w-4 opacity-50" />}
                     </a>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -105,36 +110,37 @@ export function AppSidebar() {
           </SidebarGroupContent>
         </SidebarGroup>
 
-        <SidebarGroup className="mt-auto">
-          <SidebarGroupLabel className="px-6 text-[10px] font-black uppercase tracking-widest text-muted-foreground/50 mb-2">
-            Support
+        <SidebarGroup className="mt-8">
+          <SidebarGroupLabel className="px-4 text-[10px] font-black uppercase tracking-[0.2em] text-white/30 mb-4">
+            Security & Support
           </SidebarGroupLabel>
           <SidebarGroupContent>
-            <SidebarMenu className="px-3">
+            <SidebarMenu className="gap-2">
               <SidebarMenuItem>
-                <SidebarMenuButton className="h-12 rounded-xl px-4 text-muted-foreground hover:bg-white/5 hover:text-white">
-                  <Settings className="h-5 w-5" />
-                  <span className="font-bold">Preferences</span>
+                <SidebarMenuButton className="h-14 rounded-2xl px-5 text-muted-foreground hover:bg-white/5 hover:text-white group/sub">
+                  <ShieldCheck className="h-5 w-5 text-emerald-500/50 group-hover/sub:text-emerald-500 transition-colors" />
+                  <span className="font-bold text-base">Privacy Center</span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
               <SidebarMenuItem>
-                <SidebarMenuButton className="h-12 rounded-xl px-4 text-muted-foreground hover:bg-white/5 hover:text-white">
-                  <ShieldCheck className="h-5 w-5" />
-                  <span className="font-bold">Privacy Center</span>
+                <SidebarMenuButton className="h-14 rounded-2xl px-5 text-muted-foreground hover:bg-white/5 hover:text-white group/sub">
+                  <Settings className="h-5 w-5 text-white/30 group-hover/sub:text-white transition-colors" />
+                  <span className="font-bold text-base">Preferences</span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
-      <SidebarFooter className="p-4 border-t border-white/5">
-        <div className="flex items-center gap-3 p-3 bg-white/5 rounded-2xl border border-white/5">
-          <Avatar className="h-10 w-10 border border-primary/20">
-            <AvatarFallback className="bg-primary/10 text-primary font-bold">{user.name[0]}</AvatarFallback>
+
+      <SidebarFooter className="p-6">
+        <div className="p-4 bg-white/5 rounded-[2rem] border border-white/5 flex items-center gap-4 group cursor-pointer hover:bg-white/10 transition-colors">
+          <Avatar className="h-12 w-12 border-2 border-primary/20 group-hover:border-primary/50 transition-all">
+            <AvatarFallback className="bg-primary/20 text-primary font-black text-lg">{user.name[0]}</AvatarFallback>
           </Avatar>
           <div className="flex-1 overflow-hidden">
-            <p className="text-xs font-bold text-white truncate">{user.name}</p>
-            <p className="text-[10px] text-muted-foreground font-medium truncate uppercase tracking-tighter">{user.anonymous_id}</p>
+            <p className="text-sm font-black text-white truncate">{user.name}</p>
+            <p className="text-[10px] text-primary font-bold truncate uppercase tracking-widest">{user.anonymous_id}</p>
           </div>
         </div>
       </SidebarFooter>
