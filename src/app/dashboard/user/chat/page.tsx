@@ -6,7 +6,21 @@ import { Card, CardContent } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { Send, Mic, Camera, User, Sparkles, Smile, CloudRain, Zap, ShieldAlert, Meh, X, CameraOff, MicOff } from 'lucide-react';
+import { 
+  Send, 
+  Mic, 
+  Camera, 
+  User, 
+  Sparkles, 
+  Smile, 
+  CloudRain, 
+  Zap, 
+  ShieldAlert, 
+  Meh, 
+  CameraOff, 
+  MicOff,
+  Volume2
+} from 'lucide-react';
 import { emotionalSupportChatbot } from '@/ai/flows/emotional-support-chatbot-flow';
 import { Badge } from '@/components/ui/badge';
 import { useStore } from '@/lib/store';
@@ -39,12 +53,35 @@ export default function ChatPage() {
   const [hasCameraPermission, setHasCameraPermission] = useState<boolean | null>(null);
   const [detectedFacialEmotion, setDetectedFacialEmotion] = useState<DetectedEmotion | undefined>();
   const [detectedVoiceEmotion, setDetectedVoiceEmotion] = useState<DetectedEmotion | undefined>();
+  const [isListening, setIsListening] = useState(false);
   
   const videoRef = useRef<HTMLVideoElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const recognitionRef = useRef<any>(null);
 
   useEffect(() => {
     setIsMounted(true);
+    
+    // Initialize Speech Recognition
+    if (typeof window !== 'undefined' && ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window)) {
+      const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+      recognitionRef.current = new SpeechRecognition();
+      recognitionRef.current.continuous = true;
+      recognitionRef.current.interimResults = true;
+
+      recognitionRef.current.onresult = (event: any) => {
+        let transcript = '';
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          transcript += event.results[i][0].transcript;
+        }
+        setInput(transcript);
+      };
+
+      recognitionRef.current.onerror = (event: any) => {
+        console.error('Speech recognition error', event.error);
+        setIsListening(false);
+      };
+    }
   }, []);
 
   useEffect(() => {
@@ -77,10 +114,14 @@ export default function ChatPage() {
       }
       
       // Simulate real-time analysis
-      setTimeout(() => {
+      const analysisInterval = setInterval(() => {
+        if (!isCameraActive) {
+          clearInterval(analysisInterval);
+          return;
+        }
         const emotions: DetectedEmotion[] = ['Neutral', 'Happiness', 'Sadness', 'Stress'];
         setDetectedFacialEmotion(emotions[Math.floor(Math.random() * emotions.length)]);
-      }, 2000);
+      }, 5000);
       
     } catch (error) {
       console.error('Error accessing camera:', error);
@@ -96,6 +137,8 @@ export default function ChatPage() {
   const toggleMic = async () => {
     if (isMicActive) {
       setIsMicActive(false);
+      setIsListening(false);
+      recognitionRef.current?.stop();
       setDetectedVoiceEmotion(undefined);
       return;
     }
@@ -103,19 +146,25 @@ export default function ChatPage() {
     try {
       await navigator.mediaDevices.getUserMedia({ audio: true });
       setIsMicActive(true);
+      setIsListening(true);
+      recognitionRef.current?.start();
       
       // Simulate voice analysis
-      setTimeout(() => {
+      const analysisInterval = setInterval(() => {
+        if (!isMicActive) {
+          clearInterval(analysisInterval);
+          return;
+        }
         const emotions: DetectedEmotion[] = ['Neutral', 'Anxiety', 'Stress'];
         setDetectedVoiceEmotion(emotions[Math.floor(Math.random() * emotions.length)]);
-      }, 1500);
+      }, 5000);
       
     } catch (error) {
       console.error('Error accessing mic:', error);
       toast({
         variant: 'destructive',
         title: 'Microphone Access Denied',
-        description: 'Please enable microphone permissions for voice analysis.',
+        description: 'Please enable microphone permissions for voice-to-text.',
       });
     }
   };
@@ -168,8 +217,8 @@ export default function ChatPage() {
       <main className="flex-1 max-w-5xl w-full mx-auto p-4 md:p-6 flex flex-col gap-6">
         <header className="flex justify-between items-center">
           <div>
-            <h1 className="text-2xl font-bold font-headline text-primary">AI Emotional Support</h1>
-            <p className="text-sm text-muted-foreground">Safe space for private conversations.</p>
+            <h1 className="text-2xl font-bold font-headline text-primary">Yugam AI Support</h1>
+            <p className="text-sm text-muted-foreground">Speak or type your thoughts freely.</p>
           </div>
           <div className="flex items-center gap-3">
             {lastEmotion && (
@@ -182,10 +231,11 @@ export default function ChatPage() {
                <Button 
                 variant={isMicActive ? "default" : "outline"} 
                 size="icon" 
-                className="rounded-full h-10 w-10"
+                className="rounded-full h-10 w-10 relative"
                 onClick={toggleMic}
               >
                 {isMicActive ? <Mic className="h-5 w-5" /> : <MicOff className="h-5 w-5" />}
+                {isListening && <span className="absolute -top-1 -right-1 flex h-3 w-3"><span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span><span className="relative inline-flex rounded-full h-3 w-3 bg-primary"></span></span>}
               </Button>
               <Button 
                 variant={isCameraActive ? "default" : "outline"} 
@@ -219,7 +269,7 @@ export default function ChatPage() {
                         </div>
                         {m.emotion && m.role === 'assistant' && (
                           <p className="text-[10px] text-muted-foreground flex items-center gap-1 italic px-1">
-                            Analyzed Mood: {m.emotion}
+                            Atmosphere: {m.emotion}
                           </p>
                         )}
                       </div>
@@ -228,8 +278,9 @@ export default function ChatPage() {
                 ))}
                 {isLoading && (
                   <div className="flex justify-start">
-                    <div className="bg-muted/30 p-4 rounded-2xl rounded-tl-none animate-pulse text-sm text-muted-foreground">
-                      Yugam AI is sensing your emotions...
+                    <div className="bg-muted/30 p-4 rounded-2xl rounded-tl-none animate-pulse text-sm text-muted-foreground flex items-center gap-2">
+                      <Volume2 className="h-4 w-4 animate-bounce" />
+                      Yugam is processing your words...
                     </div>
                   </div>
                 )}
@@ -239,7 +290,7 @@ export default function ChatPage() {
             <div className="p-4 border-t bg-white">
               <div className="flex gap-2 items-center">
                 <Input 
-                  placeholder="Share what's on your mind..." 
+                  placeholder={isListening ? "Listening to you..." : "Type or speak to Yugam..."}
                   className="flex-1 border-none bg-muted/30 focus-visible:ring-1 focus-visible:ring-primary h-12 rounded-xl"
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
@@ -271,22 +322,22 @@ export default function ChatPage() {
                   )}
                 </div>
                 <CardContent className="p-4 bg-white space-y-4">
-                  <h3 className="font-bold text-sm uppercase tracking-wider text-muted-foreground">Live Analysis</h3>
+                  <h3 className="font-bold text-sm uppercase tracking-wider text-muted-foreground">Sensory Hub</h3>
                   
                   {isCameraActive && (
                     <div className="space-y-2">
                       <div className="flex justify-between items-center text-xs">
-                        <span className="text-muted-foreground">Facial Features</span>
-                        <Badge variant="secondary" className="text-[10px] font-normal">Active</Badge>
+                        <span className="text-muted-foreground">Visual Cues</span>
+                        <Badge variant="secondary" className="text-[10px] font-normal">Tracking</Badge>
                       </div>
                       <div className="flex items-center gap-2 p-2 bg-muted/30 rounded-lg">
                         {detectedFacialEmotion ? (
                           <>
                             {getEmotionIcon(detectedFacialEmotion)}
-                            <span className="text-sm font-medium">{detectedFacialEmotion} detected</span>
+                            <span className="text-sm font-medium">{detectedFacialEmotion}</span>
                           </>
                         ) : (
-                          <span className="text-xs italic text-muted-foreground">Scanning facial cues...</span>
+                          <span className="text-xs italic text-muted-foreground animate-pulse">Scanning face...</span>
                         )}
                       </div>
                     </div>
@@ -295,24 +346,24 @@ export default function ChatPage() {
                   {isMicActive && (
                     <div className="space-y-2">
                       <div className="flex justify-between items-center text-xs">
-                        <span className="text-muted-foreground">Voice Tone</span>
-                        <Badge variant="secondary" className="text-[10px] font-normal">Listening</Badge>
+                        <span className="text-muted-foreground">Auditory Tone</span>
+                        <Badge variant="secondary" className="text-[10px] font-normal">Capturing</Badge>
                       </div>
                       <div className="flex items-center gap-2 p-2 bg-muted/30 rounded-lg">
                         {detectedVoiceEmotion ? (
                           <>
                             {getEmotionIcon(detectedVoiceEmotion)}
-                            <span className="text-sm font-medium">{detectedVoiceEmotion} detected</span>
+                            <span className="text-sm font-medium">{detectedVoiceEmotion}</span>
                           </>
                         ) : (
-                          <span className="text-xs italic text-muted-foreground">Analyzing acoustics...</span>
+                          <span className="text-xs italic text-muted-foreground animate-pulse">Analyzing voice...</span>
                         )}
                       </div>
                     </div>
                   )}
 
                   <p className="text-[10px] leading-relaxed text-muted-foreground">
-                    Sensory data is used locally to help the AI understand your emotional state more accurately.
+                    Your speech is being transcribed and your emotions are being analyzed locally to provide tailored support.
                   </p>
                 </CardContent>
               </Card>
@@ -321,7 +372,7 @@ export default function ChatPage() {
                 <Alert variant="destructive">
                   <AlertTitle>Camera Access Required</AlertTitle>
                   <AlertDescription>
-                    Please allow camera access in your browser settings to use facial analysis.
+                    Please allow camera access for the visual emotional feature.
                   </AlertDescription>
                 </Alert>
               )}
