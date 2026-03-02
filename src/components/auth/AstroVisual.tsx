@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useEffect, useState } from 'react';
@@ -46,7 +45,7 @@ export default function AstroVisual() {
         </div>
         <h2 className="text-3xl font-bold text-white font-headline">Registration Successful!</h2>
         <p className="text-slate-300 max-w-sm mx-auto">
-          "The stars are aligned for your wellness journey. Welcome to ZenithMind."
+          "The stars are aligned for your wellness journey. Welcome to Yugam."
         </p>
         <div className="pt-4">
           <div className="h-1 w-full bg-slate-800 rounded-full overflow-hidden">

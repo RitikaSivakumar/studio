@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState } from 'react';
@@ -12,6 +11,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { useStore, UserRole, UserProfile } from '@/lib/store';
 import { useRouter } from 'next/navigation';
 import AstroVisual from './AstroVisual';
+import { toast } from '@/hooks/use-toast';
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -19,7 +19,14 @@ interface AuthModalProps {
   role: UserRole;
 }
 
-export default function AuthModal({ isOpen, onClose, role }: AuthModalProps) {
+// Pre-defined credentials for testing/demo
+const PREDEFINED_USERS = [
+  { email: 'user@yugam.com', password: 'password123', role: 'USER', name: 'Alex' },
+  { email: 'doctor@yugam.com', password: 'password123', role: 'DOCTOR', name: 'Dr. Sarah' },
+  { email: 'ngo@yugam.com', password: 'password123', role: 'NGO', name: 'Wellness NGO' },
+];
+
+export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
   const { setUser } = useStore();
   const router = useRouter();
   const [step, setStep] = useState<'AUTH' | 'ASTRO'>('AUTH');
@@ -46,31 +53,53 @@ export default function AuthModal({ isOpen, onClose, role }: AuthModalProps) {
   const handleSubmit = (e: React.FormEvent, type: 'LOGIN' | 'REGISTER') => {
     e.preventDefault();
     
+    if (type === 'LOGIN') {
+      const found = PREDEFINED_USERS.find(u => u.email === formData.email && u.password === formData.password);
+      
+      if (found) {
+        const mockUser: UserProfile = {
+          id: Math.random().toString(36).substr(2, 9),
+          name: found.name,
+          email: found.email,
+          anonymous_id: `Yugam-${Math.floor(1000 + Math.random() * 9000)}`,
+          age: 25,
+          gender: 'Other',
+          category: 'Student',
+          maternal_support: false,
+          role: found.role as UserRole,
+        };
+        setUser(mockUser);
+        onClose();
+        router.push(`/dashboard/${found.role.toLowerCase()}`);
+        return;
+      } else {
+        toast({
+          variant: 'destructive',
+          title: 'Authentication Failed',
+          description: 'Invalid email or password. Please try the pre-given credentials.',
+        });
+        return;
+      }
+    }
+
+    // Default registration logic for new users (assigned as USER role)
     const mockUser: UserProfile = {
       id: Math.random().toString(36).substr(2, 9),
       name: formData.name || 'User Name',
       email: formData.email,
-      anonymous_id: `Zenith-${Math.floor(1000 + Math.random() * 9000)}`,
+      anonymous_id: `Yugam-${Math.floor(1000 + Math.random() * 9000)}`,
       age: calculateAge(formData.dob),
       gender: formData.gender,
       category: formData.category,
       maternal_support: formData.maternal_support,
-      role: role,
+      role: 'USER',
     };
 
-    if (type === 'REGISTER' && role === 'USER') {
-      setStep('ASTRO');
-      setTimeout(() => {
-        setUser(mockUser);
-        router.push('/dashboard/user');
-      }, 5000);
-    } else {
+    setStep('ASTRO');
+    setTimeout(() => {
       setUser(mockUser);
-      onClose();
-      if (role === 'USER') router.push('/dashboard/user');
-      if (role === 'DOCTOR') router.push('/dashboard/doctor');
-      if (role === 'NGO') router.push('/dashboard/ngo');
-    }
+      router.push('/dashboard/user');
+    }, 5000);
   };
 
   if (step === 'ASTRO') {
@@ -87,9 +116,9 @@ export default function AuthModal({ isOpen, onClose, role }: AuthModalProps) {
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="sm:max-w-[500px]">
         <DialogHeader>
-          <DialogTitle className="text-2xl font-headline">Welcome to {role === 'USER' ? 'ZenithMind' : `${role} Portal`}</DialogTitle>
+          <DialogTitle className="text-2xl font-headline text-primary">Welcome to Yugam</DialogTitle>
           <DialogDescription>
-            Secure access for psychological wellness and support.
+            Secure access for psychological wellness and community support.
           </DialogDescription>
         </DialogHeader>
 
@@ -103,13 +132,27 @@ export default function AuthModal({ isOpen, onClose, role }: AuthModalProps) {
             <form onSubmit={(e) => handleSubmit(e, 'LOGIN')} className="space-y-4 py-4">
               <div className="space-y-2">
                 <Label htmlFor="email">Email address</Label>
-                <Input id="email" type="email" placeholder="name@example.com" required onChange={(e) => setFormData({...formData, email: e.target.value})} />
+                <Input 
+                  id="email" 
+                  type="email" 
+                  placeholder="name@yugam.com" 
+                  required 
+                  onChange={(e) => setFormData({...formData, email: e.target.value})} 
+                />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="password">Password</Label>
-                <Input id="password" type="password" required onChange={(e) => setFormData({...formData, password: e.target.value})} />
+                <Input 
+                  id="password" 
+                  type="password" 
+                  required 
+                  onChange={(e) => setFormData({...formData, password: e.target.value})} 
+                />
               </div>
-              <Button type="submit" className="w-full">Sign In</Button>
+              <Button type="submit" className="w-full rounded-xl h-12">Enter Sanctuary</Button>
+              <p className="text-[10px] text-center text-muted-foreground mt-4">
+                Tip: Use user@yugam.com / password123 for testing.
+              </p>
             </form>
           </TabsContent>
 
@@ -124,51 +167,47 @@ export default function AuthModal({ isOpen, onClose, role }: AuthModalProps) {
                 <Input id="reg-email" type="email" placeholder="name@example.com" required onChange={(e) => setFormData({...formData, email: e.target.value})} />
               </div>
               
-              {role === 'USER' && (
-                <>
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <Label htmlFor="dob">Date of Birth</Label>
-                      <Input id="dob" type="date" required onChange={(e) => setFormData({...formData, dob: e.target.value})} />
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="gender">Gender</Label>
-                      <Select value={formData.gender} onValueChange={(val) => setFormData({...formData, gender: val})}>
-                        <SelectTrigger id="gender">
-                          <SelectValue placeholder="Select" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="Male">Male</SelectItem>
-                          <SelectItem value="Female">Female</SelectItem>
-                          <SelectItem value="Other">Other</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-                  </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="dob">Date of Birth</Label>
+                  <Input id="dob" type="date" required onChange={(e) => setFormData({...formData, dob: e.target.value})} />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="gender">Gender</Label>
+                  <Select value={formData.gender} onValueChange={(val) => setFormData({...formData, gender: val})}>
+                    <SelectTrigger id="gender">
+                      <SelectValue placeholder="Select" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="Male">Male</SelectItem>
+                      <SelectItem value="Female">Female</SelectItem>
+                      <SelectItem value="Other">Other</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
 
-                  <div className="space-y-2">
-                    <Label htmlFor="category">Category</Label>
-                    <Select value={formData.category} onValueChange={(val) => setFormData({...formData, category: val})}>
-                      <SelectTrigger id="category">
-                        <SelectValue placeholder="Select Category" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="Student">Student</SelectItem>
-                        <SelectItem value="Employee">Employee</SelectItem>
-                        <SelectItem value="Senior Citizen">Senior Citizen</SelectItem>
-                        <SelectItem value="Homemaker">Homemaker</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
+              <div className="space-y-2">
+                <Label htmlFor="category">Category</Label>
+                <Select value={formData.category} onValueChange={(val) => setFormData({...formData, category: val})}>
+                  <SelectTrigger id="category">
+                    <SelectValue placeholder="Select Category" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="Student">Student</SelectItem>
+                    <SelectItem value="Employee">Employee</SelectItem>
+                    <SelectItem value="Senior Citizen">Senior Citizen</SelectItem>
+                    <SelectItem value="Homemaker">Homemaker</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
 
-                  <div className="flex items-center space-x-2 pt-2">
-                    <Checkbox id="maternal" checked={formData.maternal_support} onCheckedChange={(checked) => setFormData({...formData, maternal_support: !!checked})} />
-                    <Label htmlFor="maternal" className="text-sm font-normal">Need Maternal Support?</Label>
-                  </div>
-                </>
-              )}
+              <div className="flex items-center space-x-2 pt-2">
+                <Checkbox id="maternal" checked={formData.maternal_support} onCheckedChange={(checked) => setFormData({...formData, maternal_support: !!checked})} />
+                <Label htmlFor="maternal" className="text-sm font-normal">Need Maternal Support?</Label>
+              </div>
 
-              <Button type="submit" className="w-full">Create Account</Button>
+              <Button type="submit" className="w-full rounded-xl h-12">Create Account</Button>
             </form>
           </TabsContent>
         </Tabs>

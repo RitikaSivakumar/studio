@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useRef, useEffect } from 'react';
@@ -19,7 +18,7 @@ interface Message {
 
 export default function ChatPage() {
   const [messages, setMessages] = useState<Message[]>([
-    { role: 'assistant', content: 'Hello, I am ZenithMind. I am here to listen and support you. How are you feeling today?' }
+    { role: 'assistant', content: 'Hello, I am Yugam AI. I am here to listen and support you. How are you feeling today?' }
   ]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);

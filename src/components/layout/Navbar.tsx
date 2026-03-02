@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from 'react';
@@ -29,7 +28,6 @@ export default function Navbar() {
     ],
     DOCTOR: [
       { name: 'Dashboard', path: '/dashboard/doctor' },
-      { name: 'Patients', path: '/dashboard/doctor/patients' },
     ],
     NGO: [
       { name: 'Analytics', path: '/dashboard/ngo' },
@@ -42,7 +40,7 @@ export default function Navbar() {
         <div className="flex items-center gap-8">
           <div className="flex items-center gap-2 cursor-pointer" onClick={() => router.push(`/dashboard/${user.role.toLowerCase()}`)}>
             <Sparkles className="h-6 w-6 text-primary" />
-            <span className="font-bold text-xl text-primary font-headline">ZenithMind</span>
+            <span className="font-bold text-xl text-primary font-headline">Yugam</span>
           </div>
           
           <div className="hidden md:flex items-center gap-4">
@@ -50,7 +48,7 @@ export default function Navbar() {
               <Button
                 key={link.path}
                 variant="ghost"
-                className={`text-sm ${pathname === link.path ? 'text-primary bg-primary/5 font-semibold' : 'text-muted-foreground'}`}
+                className={`text-sm rounded-full ${pathname === link.path ? 'text-primary bg-primary/5 font-semibold' : 'text-muted-foreground'}`}
                 onClick={() => router.push(link.path)}
               >
                 {link.name}
@@ -60,14 +58,14 @@ export default function Navbar() {
         </div>
 
         <div className="flex items-center gap-4">
-          <Button variant="ghost" size="icon" className="text-muted-foreground">
+          <Button variant="ghost" size="icon" className="text-muted-foreground rounded-full">
             <Bell className="h-5 w-5" />
           </Button>
           
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="relative h-8 w-8 rounded-full">
-                <Avatar className="h-8 w-8">
+              <Button variant="ghost" className="relative h-10 w-10 rounded-full">
+                <Avatar className="h-10 w-10 border border-primary/10">
                   <AvatarFallback className="bg-primary/10 text-primary">
                     {user.name.charAt(0)}
                   </AvatarFallback>
