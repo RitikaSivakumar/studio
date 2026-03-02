@@ -9,6 +9,8 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Send, Mic, Camera, User, Sparkles, Smile, CloudRain, Zap, ShieldAlert, Meh } from 'lucide-react';
 import { emotionalSupportChatbot } from '@/ai/flows/emotional-support-chatbot-flow';
 import { Badge } from '@/components/ui/badge';
+import { useStore } from '@/lib/store';
+import { useRouter } from 'next/navigation';
 
 interface Message {
   role: 'user' | 'assistant';
@@ -17,13 +19,26 @@ interface Message {
 }
 
 export default function ChatPage() {
+  const { user } = useStore();
+  const router = useRouter();
   const [messages, setMessages] = useState<Message[]>([
     { role: 'assistant', content: 'Hello, I am Yugam AI. I am here to listen and support you. How are you feeling today?' }
   ]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [lastEmotion, setLastEmotion] = useState<string | null>(null);
+  const [isMounted, setIsMounted] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (isMounted && !user) {
+      router.push('/');
+    }
+  }, [user, router, isMounted]);
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -68,6 +83,8 @@ export default function ChatPage() {
       default: return null;
     }
   };
+
+  if (!isMounted || !user) return null;
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
