@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Navbar from '@/components/layout/Navbar';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
@@ -15,11 +15,11 @@ import {
   Frown, 
   Plus, 
   Calendar as CalendarIcon,
-  Search,
   BookOpen
 } from 'lucide-react';
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, ResponsiveContainer } from 'recharts';
+import { useRouter } from 'next/navigation';
 
 const MOODS = [
   { label: 'Happy', icon: Smile, color: 'text-emerald-500', bg: 'bg-emerald-100', value: 5 },
@@ -30,8 +30,17 @@ const MOODS = [
 
 export default function DiaryPage() {
   const { user, diary, addDiaryEntry } = useStore();
+  const router = useRouter();
   const [entryText, setEntryText] = useState('');
   const [selectedMood, setSelectedMood] = useState('Happy');
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+    if (!user) {
+      router.push('/');
+    }
+  }, [user, router]);
 
   const handleSubmit = () => {
     if (!entryText.trim()) return;
@@ -58,6 +67,8 @@ export default function DiaryPage() {
       color: "hsl(var(--primary))",
     },
   };
+
+  if (!isMounted || !user) return null;
 
   return (
     <div className="min-h-screen bg-background">

@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Navbar from '@/components/layout/Navbar';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription, CardFooter } from '@/components/ui/card';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
@@ -48,6 +48,14 @@ export default function AssessmentPage() {
   const [phq9Answers, setPhq9Answers] = useState<number[]>(new Array(PHQ9_QUESTIONS.length).fill(-1));
   const [gad7Answers, setGad7Answers] = useState<number[]>(new Array(GAD7_QUESTIONS.length).fill(-1));
   const [result, setResult] = useState<{ type: string; score: number; severity: string } | null>(null);
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+    if (!user) {
+      router.push('/');
+    }
+  }, [user, router]);
 
   const calculateSeverity = (type: string, score: number) => {
     if (type === 'PHQ-9') {
@@ -81,11 +89,9 @@ export default function AssessmentPage() {
 
     addAssessment(assessment);
     setResult({ type, score, severity });
-
-    if (severity === 'Severe' || severity === 'Moderately Severe') {
-      // Auto-redirect after a delay or show a strong alert
-    }
   };
+
+  if (!isMounted || !user) return null;
 
   return (
     <div className="min-h-screen bg-background">

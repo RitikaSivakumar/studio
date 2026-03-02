@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useStore } from '@/lib/store';
 import { useRouter } from 'next/navigation';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
@@ -21,14 +21,16 @@ import Navbar from '@/components/layout/Navbar';
 export default function UserDashboard() {
   const { user } = useStore();
   const router = useRouter();
+  const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
+    setIsMounted(true);
     if (!user) {
       router.push('/');
     }
   }, [user, router]);
 
-  if (!user) {
+  if (!isMounted || !user) {
     return null;
   }
 
