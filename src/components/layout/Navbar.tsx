@@ -1,11 +1,12 @@
-"use client";
+
+'use client';
 
 import React from 'react';
 import { useStore } from '@/lib/store';
-import { useRouter, usePathname } from 'next/navigation';
-import { Sparkles, LogOut, User, Bell, ChevronDown } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { LogOut, User, Bell, ChevronDown, Menu } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { 
   DropdownMenu, 
   DropdownMenuContent, 
@@ -14,11 +15,11 @@ import {
   DropdownMenuSeparator, 
   DropdownMenuTrigger 
 } from '@/components/ui/dropdown-menu';
+import { SidebarTrigger } from '@/components/ui/sidebar';
 
 export default function Navbar() {
   const { user, setUser } = useStore();
   const router = useRouter();
-  const pathname = usePathname();
 
   if (!user) return null;
 
@@ -27,49 +28,13 @@ export default function Navbar() {
     router.push('/');
   };
 
-  const navLinks = {
-    USER: [
-      { name: 'Dashboard', path: '/dashboard/user' },
-      { name: 'AI Sanctuary', path: '/dashboard/user/chat' },
-      { name: 'Community', path: '/dashboard/user/community' },
-    ],
-    DOCTOR: [
-      { name: 'Clinical Workspace', path: '/dashboard/doctor' },
-    ],
-    NGO: [
-      { name: 'Global Insights', path: '/dashboard/ngo' },
-    ],
-  };
-
   return (
-    <nav className="h-20 bg-background/50 backdrop-blur-xl border-b border-white/5 sticky top-0 z-[100]">
+    <nav className="h-20 bg-background/30 backdrop-blur-xl border-b border-white/5 sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-8 h-full flex items-center justify-between">
-        <div className="flex items-center gap-12">
-          <div 
-            className="flex items-center gap-3 cursor-pointer group" 
-            onClick={() => router.push(`/dashboard/${user.role.toLowerCase()}`)}
-          >
-            <div className="p-2 bg-primary/10 rounded-xl group-hover:bg-primary/20 transition-all">
-              <Sparkles className="h-6 w-6 text-primary" />
-            </div>
-            <span className="font-black text-2xl text-white font-headline tracking-tighter">Sugam</span>
-          </div>
-          
-          <div className="hidden lg:flex items-center gap-4">
-            {navLinks[user.role].map((link) => (
-              <Button
-                key={link.path}
-                variant="ghost"
-                className={`text-sm rounded-2xl px-6 h-11 transition-all ${
-                  pathname === link.path 
-                    ? 'text-primary bg-primary/10 font-bold border border-primary/20' 
-                    : 'text-muted-foreground hover:text-white hover:bg-white/5'
-                }`}
-                onClick={() => router.push(link.path)}
-              >
-                {link.name}
-              </Button>
-            ))}
+        <div className="flex items-center gap-4">
+          <SidebarTrigger className="lg:hidden text-white hover:bg-white/5 rounded-xl h-10 w-10" />
+          <div className="hidden lg:block">
+             <p className="text-xs font-black uppercase tracking-[0.3em] text-primary/70">Secure Session Active</p>
           </div>
         </div>
 
@@ -106,7 +71,7 @@ export default function Navbar() {
                 className="hover:bg-primary/10 rounded-xl p-3 cursor-pointer group focus:bg-primary/10"
               >
                 <User className="mr-3 h-5 w-5 text-muted-foreground group-hover:text-primary transition-colors" />
-                <span className="font-medium">Account Overview</span>
+                <span className="font-medium text-white">Account Overview</span>
               </DropdownMenuItem>
               <DropdownMenuSeparator className="bg-white/5 mx-2" />
               <DropdownMenuItem 
