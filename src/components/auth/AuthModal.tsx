@@ -22,7 +22,9 @@ interface AuthModalProps {
 // Pre-defined credentials for testing/demo
 const PREDEFINED_USERS = [
   { email: 'user@yugam.com', password: 'password123', role: 'USER', name: 'Alex' },
-  { email: 'doctor@yugam.com', password: 'password123', role: 'DOCTOR', name: 'Dr. Sarah' },
+  { email: 'doctor1@gmail.com', password: 'doctor1', role: 'DOCTOR', name: 'Dr. Sarah Mitchell' },
+  { email: 'doctor2@gmail.com', password: 'doctor2', role: 'DOCTOR', name: 'Dr. James Wilson' },
+  { email: 'doctor3@gmail.com', password: 'doctor3', role: 'DOCTOR', name: 'Dr. Emily Chen' },
   { email: 'ngo@yugam.com', password: 'password123', role: 'NGO', name: 'Wellness NGO' },
 ];
 
@@ -135,7 +137,7 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
                 <Input 
                   id="email" 
                   type="email" 
-                  placeholder="name@yugam.com" 
+                  placeholder="doctor1@gmail.com" 
                   required 
                   onChange={(e) => setFormData({...formData, email: e.target.value})} 
                 />
@@ -150,9 +152,11 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
                 />
               </div>
               <Button type="submit" className="w-full rounded-xl h-12">Enter Sanctuary</Button>
-              <p className="text-[10px] text-center text-muted-foreground mt-4">
-                Tip: Use user@yugam.com / password123 for testing.
-              </p>
+              <div className="text-[10px] text-center text-muted-foreground mt-4 space-y-1">
+                <p>Doctor 1: doctor1@gmail.com / doctor1</p>
+                <p>Doctor 2: doctor2@gmail.com / doctor2</p>
+                <p>Doctor 3: doctor3@gmail.com / doctor3</p>
+              </div>
             </form>
           </TabsContent>
 
