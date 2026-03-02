@@ -57,6 +57,20 @@ export interface ActiveCall {
   status: 'CALLING' | 'CONNECTED' | 'ENDED';
 }
 
+export interface RoutineTask {
+  id: string;
+  title: string;
+  completed: boolean;
+  day: number;
+}
+
+export interface Medication {
+  id: string;
+  name: string;
+  time: string;
+  taken: boolean;
+}
+
 interface AppState {
   user: UserProfile | null;
   assessments: Assessment[];
@@ -64,6 +78,8 @@ interface AppState {
   appointments: Appointment[];
   communityPosts: CommunityPost[];
   activeCall: ActiveCall | null;
+  routines: RoutineTask[];
+  medications: Medication[];
   
   setUser: (user: UserProfile | null) => void;
   addAssessment: (a: Assessment) => void;
@@ -72,6 +88,9 @@ interface AppState {
   updateAppointment: (id: string, status: 'ACCEPTED' | 'REJECTED') => void;
   addPost: (p: CommunityPost) => void;
   setActiveCall: (call: ActiveCall | null) => void;
+  toggleRoutine: (id: string) => void;
+  addMedication: (m: Medication) => void;
+  toggleMedication: (id: string) => void;
 }
 
 const useStore = create<AppState>()(
@@ -82,6 +101,12 @@ const useStore = create<AppState>()(
       diary: [],
       appointments: [],
       activeCall: null,
+      routines: [
+        { id: 'r1', title: '5-Minute Morning Meditation', completed: false, day: 1 },
+        { id: 'r2', title: 'Digital Detox Hour', completed: false, day: 1 },
+        { id: 'r3', title: 'Gratitude Journaling', completed: false, day: 1 }
+      ],
+      medications: [],
       communityPosts: [
         { id: '1', anonymous_id: 'User-99', title: 'Feeling overwhelmed', content: 'Lately exams are stressing me out...', timestamp: new Date().toISOString() },
         { id: '2', anonymous_id: 'User-42', title: 'New job anxiety', content: 'Starting a new role tomorrow and I can\'t sleep.', timestamp: new Date().toISOString() }
@@ -95,8 +120,15 @@ const useStore = create<AppState>()(
       })),
       addPost: (p) => set((state) => ({ communityPosts: [p, ...state.communityPosts] })),
       setActiveCall: (call) => set({ activeCall: call }),
+      toggleRoutine: (id) => set((state) => ({
+        routines: state.routines.map(r => r.id === id ? { ...r, completed: !r.completed } : r)
+      })),
+      addMedication: (m) => set((state) => ({ medications: [m, ...state.medications] })),
+      toggleMedication: (id) => set((state) => ({
+        medications: state.medications.map(m => m.id === id ? { ...m, taken: !m.taken } : m)
+      })),
     }),
-    { name: 'sugam-wellness-storage' }
+    { name: 'sugam-wellness-v2-storage' }
   )
 );
 
