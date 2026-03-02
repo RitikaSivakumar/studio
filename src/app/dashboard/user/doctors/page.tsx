@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect } from 'react';
@@ -8,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useStore } from '@/lib/store';
-import { Calendar, Clock, Star, MapPin, ChevronRight, Check } from 'lucide-react';
+import { Calendar, Clock, Star, ChevronRight, Check } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
 import { useRouter } from 'next/navigation';
@@ -54,10 +53,13 @@ export default function DoctorBookingPage() {
 
   useEffect(() => {
     setIsMounted(true);
-    if (!user) {
+  }, []);
+
+  useEffect(() => {
+    if (isMounted && !user) {
       router.push('/');
     }
-  }, [user, router]);
+  }, [user, router, isMounted]);
 
   const handleBooking = () => {
     if (!selectedSlot || !user) return;

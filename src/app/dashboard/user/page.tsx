@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useEffect, useState } from 'react';
@@ -25,10 +24,13 @@ export default function UserDashboard() {
 
   useEffect(() => {
     setIsMounted(true);
-    if (!user) {
+  }, []);
+
+  useEffect(() => {
+    if (isMounted && !user) {
       router.push('/');
     }
-  }, [user, router]);
+  }, [user, router, isMounted]);
 
   if (!isMounted || !user) {
     return null;
@@ -44,7 +46,7 @@ export default function UserDashboard() {
     },
     {
       title: 'AI Emotional Support',
-      desc: 'Chat with ZenithMind AI for empathetic conversations.',
+      desc: 'Chat with Sugam AI for empathetic conversations.',
       icon: MessageCircle,
       color: 'bg-purple-100 text-purple-600',
       link: '/dashboard/user/chat',
