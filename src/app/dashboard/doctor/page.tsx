@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Navbar from '@/components/layout/Navbar';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -18,10 +18,18 @@ import {
 } from 'lucide-react';
 import { format } from 'date-fns';
 import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell } from '@/components/ui/table';
+import { useRouter } from 'next/navigation';
 
 export default function DoctorDashboard() {
   const { user, appointments, updateAppointment } = useStore();
   const [selectedPatient, setSelectedPatient] = useState<any>(null);
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!user || user.role !== 'DOCTOR') {
+      router.push('/');
+    }
+  }, [user, router]);
 
   if (!user || user.role !== 'DOCTOR') return null;
 

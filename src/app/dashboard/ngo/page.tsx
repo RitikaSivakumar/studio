@@ -1,10 +1,11 @@
 
 "use client";
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import Navbar from '@/components/layout/Navbar';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
 import { useStore } from '@/lib/store';
+import { useRouter } from 'next/navigation';
 import { 
   Users, 
   AlertTriangle, 
@@ -28,6 +29,13 @@ import {
 
 export default function NGODashboard() {
   const { user } = useStore();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!user || user.role !== 'NGO') {
+      router.push('/');
+    }
+  }, [user, router]);
 
   if (!user || user.role !== 'NGO') return null;
 
