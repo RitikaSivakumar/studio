@@ -10,6 +10,7 @@ export interface UserProfile {
   id: string;
   name: string;
   email: string;
+  password?: string; // Stored for simulated login
   anonymous_id: string;
   age: number;
   gender: 'Male' | 'Female' | 'Other';
@@ -73,6 +74,7 @@ export interface Medication {
 
 interface AppState {
   user: UserProfile | null;
+  registeredUsers: UserProfile[]; // Simulated user database
   assessments: Assessment[];
   diary: DiaryEntry[];
   appointments: Appointment[];
@@ -82,6 +84,7 @@ interface AppState {
   medications: Medication[];
   
   setUser: (user: UserProfile | null) => void;
+  registerUser: (user: UserProfile) => void;
   addAssessment: (a: Assessment) => void;
   addDiaryEntry: (e: DiaryEntry) => void;
   addAppointment: (app: Appointment) => void;
@@ -97,6 +100,7 @@ const useStore = create<AppState>()(
   persist(
     (set) => ({
       user: null,
+      registeredUsers: [],
       assessments: [],
       diary: [],
       appointments: [],
@@ -112,6 +116,9 @@ const useStore = create<AppState>()(
         { id: '2', anonymous_id: 'Sugam-4281', title: 'New role anxiety', content: 'Starting as a lead tomorrow. Imposter syndrome is hitting hard.', timestamp: new Date().toISOString() }
       ],
       setUser: (user) => set({ user }),
+      registerUser: (newUser) => set((state) => ({
+        registeredUsers: [...state.registeredUsers, newUser]
+      })),
       addAssessment: (a) => set((state) => ({ assessments: [a, ...state.assessments] })),
       addDiaryEntry: (e) => set((state) => ({ diary: [e, ...state.diary] })),
       addAppointment: (app) => set((state) => ({ appointments: [...state.appointments, app] })),

@@ -30,7 +30,7 @@ const PREDEFINED_USERS = [
 ];
 
 export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
-  const { setUser } = useStore();
+  const { setUser, registerUser, registeredUsers } = useStore();
   const router = useRouter();
   const [step, setStep] = useState<'AUTH' | 'ASTRO'>('AUTH');
   const [formData, setFormData] = useState({
@@ -57,18 +57,23 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
     e.preventDefault();
     
     if (type === 'LOGIN') {
-      const found = PREDEFINED_USERS.find(u => u.email === formData.email && u.password === formData.password);
+      // Check predefined users first
+      const predefined = PREDEFINED_USERS.find(u => u.email === formData.email && u.password === formData.password);
+      // Then check newly registered users in the store
+      const registered = registeredUsers.find(u => u.email === formData.email && u.password === formData.password);
+      
+      const found = predefined || registered;
       
       if (found) {
         const mockUser: UserProfile = {
-          id: Math.random().toString(36).substr(2, 9),
+          id: 'id' in found ? (found as any).id : Math.random().toString(36).substr(2, 9),
           name: found.name,
           email: found.email,
-          anonymous_id: `Sugam-${Math.floor(1000 + Math.random() * 9000)}`,
-          age: 25,
-          gender: 'Other',
-          category: 'Student',
-          maternal_support: false,
+          anonymous_id: 'anonymous_id' in found ? (found as any).anonymous_id : `Sugam-${Math.floor(1000 + Math.random() * 9000)}`,
+          age: 'age' in found ? (found as any).age : 25,
+          gender: 'gender' in found ? (found as any).gender : 'Other',
+          category: 'category' in found ? (found as any).category : 'Student',
+          maternal_support: 'maternal_support' in found ? (found as any).maternal_support : false,
           role: found.role as UserRole,
         };
         setUser(mockUser);
@@ -79,17 +84,18 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
         toast({
           variant: 'destructive',
           title: 'Authentication Failed',
-          description: 'Invalid email or password. Please try the specified credentials.',
+          description: 'Invalid email or password. Use demo IDs or register a new account.',
         });
         return;
       }
     }
 
-    // Default registration logic for new users (assigned as USER role)
-    const mockUser: UserProfile = {
+    // Default registration logic for new users
+    const newUser: UserProfile = {
       id: Math.random().toString(36).substr(2, 9),
       name: formData.name || 'User Name',
       email: formData.email,
+      password: formData.password, // Saved for simulated login
       anonymous_id: `Sugam-${Math.floor(1000 + Math.random() * 9000)}`,
       age: calculateAge(formData.dob),
       gender: formData.gender,
@@ -98,9 +104,10 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
       role: 'USER',
     };
 
+    registerUser(newUser); // Save to simulated database
     setStep('ASTRO');
     setTimeout(() => {
-      setUser(mockUser);
+      setUser(newUser);
       router.push('/dashboard/user');
     }, 5000);
   };
@@ -117,11 +124,11 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-[500px] glass-card border-primary/20">
+      <DialogContent className="sm:max-w-[500px] glass-card border-primary/20 bg-[#020817]">
         <DialogHeader>
           <DialogTitle className="text-3xl font-black font-headline text-white tracking-tight">Sugam Access</DialogTitle>
           <DialogDescription className="text-muted-foreground">
-            Secure, anonymous gateway to psychological wellness and SDG-aligned support.
+            Your secure, private gateway to wellness. Log in to return to your sanctuary.
           </DialogDescription>
         </DialogHeader>
 
@@ -131,16 +138,16 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
             <TabsTrigger value="register" className="rounded-lg data-[state=active]:bg-primary data-[state=active]:text-white font-bold">Register</TabsTrigger>
           </TabsList>
 
-          <TabsContent value="login">
+          <TabsContent value="login" className="animate-in fade-in duration-500">
             <form onSubmit={(e) => handleSubmit(e, 'LOGIN')} className="space-y-4 py-4">
               <div className="space-y-2">
                 <Label htmlFor="email" className="text-white/70 font-bold uppercase text-[10px] tracking-widest">Email address</Label>
                 <Input 
                   id="email" 
                   type="email" 
-                  placeholder="doctor1@gmail.com" 
+                  placeholder="user@sugam.com" 
                   required 
-                  className="bg-white/5 border-white/10 h-12 rounded-xl focus:ring-primary"
+                  className="bg-white/5 border-white/10 h-12 rounded-xl focus:ring-primary text-white"
                   onChange={(e) => setFormData({...formData, email: e.target.value})} 
                 />
               </div>
@@ -150,43 +157,59 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
                   id="password" 
                   type="password" 
                   required 
-                  className="bg-white/5 border-white/10 h-12 rounded-xl focus:ring-primary"
+                  className="bg-white/5 border-white/10 h-12 rounded-xl focus:ring-primary text-white"
                   onChange={(e) => setFormData({...formData, password: e.target.value})} 
                 />
               </div>
-              <Button type="submit" className="w-full rounded-2xl h-14 font-black text-lg bg-primary hover:bg-primary/90 shadow-xl shadow-primary/20">Enter Sanctuary</Button>
-              <div className="text-[10px] text-center text-muted-foreground mt-4 space-y-1 bg-white/5 p-4 rounded-xl border border-white/5">
-                <p className="font-bold text-primary uppercase mb-1">Demo Access</p>
-                <p>Doctors: doctor1@gmail.com / doctor1</p>
-                <p>NGO: ngo@gmail.com / ngo</p>
-                <p>User: user@sugam.com / password123</p>
+              <Button type="submit" className="w-full rounded-2xl h-14 font-black text-lg bg-primary hover:bg-primary/90 shadow-xl shadow-primary/20 text-white">Enter Sanctuary</Button>
+              
+              <div className="mt-6 p-4 rounded-2xl bg-primary/5 border border-primary/10">
+                <p className="text-[10px] font-black text-primary uppercase tracking-widest mb-3 text-center">Quick Demo Access</p>
+                <div className="grid grid-cols-1 gap-2 text-[10px] text-muted-foreground">
+                  <div className="flex justify-between items-center bg-white/5 p-2 rounded-lg">
+                    <span className="font-bold text-white/80">NGO Portal</span>
+                    <span>ngo@gmail.com / ngo</span>
+                  </div>
+                  <div className="flex justify-between items-center bg-white/5 p-2 rounded-lg">
+                    <span className="font-bold text-white/80">Doctor Portal</span>
+                    <span>doctor1@gmail.com / doctor1</span>
+                  </div>
+                  <div className="flex justify-between items-center bg-white/5 p-2 rounded-lg">
+                    <span className="font-bold text-white/80">User Demo</span>
+                    <span>user@sugam.com / password123</span>
+                  </div>
+                </div>
               </div>
             </form>
           </TabsContent>
 
-          <TabsContent value="register">
-            <form onSubmit={(e) => handleSubmit(e, 'REGISTER')} className="space-y-4 py-4 max-h-[60vh] overflow-y-auto px-1">
+          <TabsContent value="register" className="animate-in fade-in duration-500">
+            <form onSubmit={(e) => handleSubmit(e, 'REGISTER')} className="space-y-4 py-4 max-h-[60vh] overflow-y-auto px-1 custom-scrollbar">
               <div className="space-y-2">
                 <Label htmlFor="name" className="text-white/70 font-bold uppercase text-[10px] tracking-widest">Full Name</Label>
-                <Input id="name" placeholder="John Doe" required className="bg-white/5 border-white/10 h-12 rounded-xl" onChange={(e) => setFormData({...formData, name: e.target.value})} />
+                <Input id="name" placeholder="John Doe" required className="bg-white/5 border-white/10 h-12 rounded-xl text-white" onChange={(e) => setFormData({...formData, name: e.target.value})} />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="reg-email" className="text-white/70 font-bold uppercase text-[10px] tracking-widest">Email</Label>
-                <Input id="reg-email" type="email" placeholder="name@example.com" required className="bg-white/5 border-white/10 h-12 rounded-xl" onChange={(e) => setFormData({...formData, email: e.target.value})} />
+                <Input id="reg-email" type="email" placeholder="name@example.com" required className="bg-white/5 border-white/10 h-12 rounded-xl text-white" onChange={(e) => setFormData({...formData, email: e.target.value})} />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="reg-pass" className="text-white/70 font-bold uppercase text-[10px] tracking-widest">Create Password</Label>
+                <Input id="reg-pass" type="password" placeholder="••••••••" required className="bg-white/5 border-white/10 h-12 rounded-xl text-white" onChange={(e) => setFormData({...formData, password: e.target.value})} />
               </div>
               
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="dob" className="text-white/70 font-bold uppercase text-[10px] tracking-widest">Date of Birth</Label>
-                  <Input id="dob" type="date" required className="bg-white/5 border-white/10 h-12 rounded-xl" onChange={(e) => setFormData({...formData, dob: e.target.value})} />
+                  <Input id="dob" type="date" required className="bg-white/5 border-white/10 h-12 rounded-xl text-white" onChange={(e) => setFormData({...formData, dob: e.target.value})} />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="gender" className="text-white/70 font-bold uppercase text-[10px] tracking-widest">Gender</Label>
                   <Select value={formData.gender} onValueChange={(val) => setFormData({...formData, gender: val})}>
-                    <SelectTrigger id="gender" className="bg-white/5 border-white/10 h-12 rounded-xl">
+                    <SelectTrigger id="gender" className="bg-white/5 border-white/10 h-12 rounded-xl text-white">
                       <SelectValue placeholder="Select" />
                     </SelectTrigger>
-                    <SelectContent className="glass-card border-white/10">
+                    <SelectContent className="glass-card border-white/10 bg-[#0f172a] text-white">
                       <SelectItem value="Male">Male</SelectItem>
                       <SelectItem value="Female">Female</SelectItem>
                       <SelectItem value="Other">Other</SelectItem>
@@ -198,10 +221,10 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
               <div className="space-y-2">
                 <Label htmlFor="category" className="text-white/70 font-bold uppercase text-[10px] tracking-widest">Category</Label>
                 <Select value={formData.category} onValueChange={(val) => setFormData({...formData, category: val})}>
-                  <SelectTrigger id="category" className="bg-white/5 border-white/10 h-12 rounded-xl">
+                  <SelectTrigger id="category" className="bg-white/5 border-white/10 h-12 rounded-xl text-white">
                     <SelectValue placeholder="Select Category" />
                   </SelectTrigger>
-                  <SelectContent className="glass-card border-white/10">
+                  <SelectContent className="glass-card border-white/10 bg-[#0f172a] text-white">
                     <SelectItem value="Student">Student</SelectItem>
                     <SelectItem value="Employee">Employee</SelectItem>
                     <SelectItem value="Senior Citizen">Senior Citizen</SelectItem>
@@ -212,10 +235,10 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
 
               <div className="flex items-center space-x-2 pt-2">
                 <Checkbox id="maternal" checked={formData.maternal_support} onCheckedChange={(checked) => setFormData({...formData, maternal_support: !!checked})} />
-                <Label htmlFor="maternal" className="text-sm font-medium text-white/70">Need Maternal Support?</Label>
+                <Label htmlFor="maternal" className="text-sm font-medium text-white/70 cursor-pointer">Require Maternal Support Portal?</Label>
               </div>
 
-              <Button type="submit" className="w-full rounded-2xl h-14 font-black text-lg bg-primary hover:bg-primary/90 shadow-xl shadow-primary/20 mt-4">Create Account</Button>
+              <Button type="submit" className="w-full rounded-2xl h-14 font-black text-lg bg-primary hover:bg-primary/90 shadow-xl shadow-primary/20 mt-4 text-white">Create Account</Button>
             </form>
           </TabsContent>
         </Tabs>
