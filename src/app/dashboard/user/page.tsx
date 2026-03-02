@@ -13,7 +13,8 @@ import {
   Calendar, 
   TrendingUp, 
   Baby,
-  ArrowRight
+  ArrowRight,
+  Sparkles
 } from 'lucide-react';
 import Navbar from '@/components/layout/Navbar';
 
@@ -39,125 +40,147 @@ export default function UserDashboard() {
   const mainActions = [
     {
       title: 'Mental Health Assessments',
-      desc: 'Take GAD-7 or PHQ-9 tests to track your well-being.',
+      desc: 'Track your well-being with clinical tests.',
       icon: ClipboardCheck,
-      color: 'bg-blue-500/20 text-blue-400',
+      color: 'bg-blue-500/10 text-blue-400 border-blue-500/20',
       link: '/dashboard/user/assessments',
     },
     {
       title: 'AI Emotional Support',
-      desc: 'Chat with Sugam AI for empathetic conversations.',
+      desc: 'Speak to Sugam AI for real-time analysis.',
       icon: MessageCircle,
-      color: 'bg-purple-500/20 text-purple-400',
+      color: 'bg-purple-500/10 text-purple-400 border-purple-500/20',
       link: '/dashboard/user/chat',
     },
     {
       title: 'Digital Wellness Diary',
-      desc: 'Journal your thoughts and track your daily moods.',
+      desc: 'Journal thoughts and monitor daily moods.',
       icon: BookHeart,
-      color: 'bg-rose-500/20 text-rose-400',
+      color: 'bg-rose-500/10 text-rose-400 border-rose-500/20',
       link: '/dashboard/user/diary',
     },
     {
       title: 'Consult a Specialist',
-      desc: 'Connect with certified doctors for professional guidance.',
+      desc: 'Book sessions with certified professionals.',
       icon: Calendar,
-      color: 'bg-indigo-500/20 text-indigo-400',
+      color: 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20',
       link: '/dashboard/user/doctors',
     },
     {
-      title: 'Peer Support Forum',
-      desc: 'Connect anonymously with people sharing similar struggles.',
+      title: 'Peer Support Sanctuary',
+      desc: 'Connect anonymously with the community.',
       icon: Users,
-      color: 'bg-teal-500/20 text-teal-400',
+      color: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
       link: '/dashboard/user/community',
     },
   ];
 
-  const showMaternal = user.maternal_support;
-
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background relative">
+      <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-transparent to-transparent pointer-events-none" />
       <Navbar />
       
-      <main className="max-w-7xl mx-auto px-6 py-10">
-        <header className="mb-10">
-          <h1 className="text-3xl font-bold font-headline mb-2 text-primary">
-            Hello, {user.name} 
-            <span className="text-sm font-normal text-muted-foreground ml-2 opacity-60">({user.anonymous_id})</span>
-          </h1>
-          <p className="text-muted-foreground italic text-lg font-light">"Your mind is a garden. Your thoughts are the seeds. You can grow flowers, or you can grow weeds."</p>
+      <main className="max-w-7xl mx-auto px-6 py-12 relative z-10">
+        <header className="mb-12 flex flex-col md:flex-row justify-between items-end gap-6 animate-in fade-in slide-in-from-left-4 duration-700">
+          <div>
+            <h1 className="text-5xl font-black font-headline mb-4 text-white">
+              Welcome back, {user.name}
+            </h1>
+            <div className="flex items-center gap-3">
+              <span className="px-4 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold tracking-widest uppercase">
+                {user.anonymous_id}
+              </span>
+              <p className="text-muted-foreground italic font-light">
+                "Quiet the mind, and the soul will speak."
+              </p>
+            </div>
+          </div>
+          <div className="p-4 glass-card rounded-2xl flex items-center gap-4 animate-in fade-in slide-in-from-right-4 duration-700">
+            <div className="p-3 bg-primary/10 rounded-xl">
+              <Sparkles className="h-6 w-6 text-primary" />
+            </div>
+            <div>
+              <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold">Wellness Pulse</p>
+              <p className="text-xl font-bold text-white">High Clarity</p>
+            </div>
+          </div>
         </header>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {mainActions.map((action, idx) => (
-            <Card key={idx} className="hover:shadow-2xl hover:shadow-primary/10 transition-all cursor-pointer border-primary/10 bg-card/60 backdrop-blur-sm group" onClick={() => router.push(action.link)}>
-              <CardHeader className="flex flex-row items-center space-x-4">
-                <div className={`p-4 rounded-xl ${action.color} group-hover:scale-110 transition-transform`}>
-                  <action.icon className="h-6 w-6" />
+            <Card 
+              key={idx} 
+              className="glass-card border-none hover:shadow-[0_0_40px_rgba(59,130,246,0.15)] hover:-translate-y-2 transition-all duration-500 cursor-pointer group rounded-3xl" 
+              onClick={() => router.push(action.link)}
+            >
+              <CardHeader className="flex flex-row items-center space-x-5 pt-8">
+                <div className={`p-5 rounded-2xl ${action.color} border group-hover:scale-110 transition-all duration-500 shadow-lg`}>
+                  <action.icon className="h-7 w-7" />
                 </div>
                 <div>
-                  <CardTitle className="text-xl font-headline group-hover:text-primary transition-colors">{action.title}</CardTitle>
+                  <CardTitle className="text-2xl font-headline group-hover:text-primary transition-colors text-white">{action.title}</CardTitle>
                 </div>
               </CardHeader>
-              <CardContent>
-                <CardDescription className="mb-4 text-muted-foreground/80">{action.desc}</CardDescription>
-                <Button variant="ghost" size="sm" className="p-0 text-primary hover:bg-transparent hover:translate-x-1 transition-all">
-                  Explore <ArrowRight className="ml-2 h-4 w-4" />
-                </Button>
+              <CardContent className="pb-8">
+                <CardDescription className="mb-6 text-muted-foreground text-base leading-relaxed">{action.desc}</CardDescription>
+                <div className="flex items-center text-primary font-bold group-hover:translate-x-2 transition-transform">
+                  Explore Sanctuary <ArrowRight className="ml-2 h-5 w-5" />
+                </div>
               </CardContent>
             </Card>
           ))}
 
-          {showMaternal && (
+          {user.maternal_support && (
             <Card 
-              className="hover:shadow-2xl hover:shadow-primary/20 transition-all cursor-pointer border-2 border-primary/20 bg-primary/10 shadow-lg group"
+              className="relative overflow-hidden glass-card border-2 border-primary/30 rounded-3xl hover:-translate-y-2 transition-all duration-500 cursor-pointer group shadow-[0_0_50px_rgba(59,130,246,0.2)]"
               onClick={() => router.push('/dashboard/user/maternal')}
             >
-              <CardHeader className="flex flex-row items-center space-x-4">
-                <div className="p-4 rounded-xl bg-primary/20 text-primary group-hover:scale-110 transition-transform">
-                  <Baby className="h-6 w-6" />
+              <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:scale-125 transition-transform duration-700">
+                <Baby className="h-32 w-32 text-primary" />
+              </div>
+              <CardHeader className="flex flex-row items-center space-x-5 pt-8">
+                <div className="p-5 rounded-2xl bg-primary text-primary-foreground group-hover:scale-110 transition-all duration-500 shadow-xl shadow-primary/20">
+                  <Baby className="h-7 w-7" />
                 </div>
                 <div>
-                  <CardTitle className="text-xl font-headline">Maternal Support</CardTitle>
+                  <CardTitle className="text-2xl font-headline text-white">Maternal Portal</CardTitle>
                 </div>
               </CardHeader>
-              <CardContent>
-                <CardDescription className="mb-4 text-muted-foreground/90">
+              <CardContent className="pb-8 relative z-10">
+                <CardDescription className="mb-6 text-muted-foreground text-base leading-relaxed">
                   {user.gender === 'Female' 
-                    ? 'Tailored pregnancy wellness, nutrition, and emotional guidance.' 
-                    : 'Guidance on supporting your partner and financial planning.'}
+                    ? 'Specialized prenatal wellness, nutrition, and mental care.' 
+                    : 'Guidance on supporting your partner and future planning.'}
                 </CardDescription>
-                <Button variant="default" size="sm" className="bg-primary text-primary-foreground shadow-lg shadow-primary/20 group-hover:px-6 transition-all">
-                  Enter Maternal Portal <ArrowRight className="ml-2 h-4 w-4" />
+                <Button variant="default" className="w-full h-12 rounded-2xl bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-lg shadow-xl shadow-primary/30">
+                  Enter Portal <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
               </CardContent>
             </Card>
           )}
         </div>
 
-        <section className="mt-12">
-          <Card className="border-primary/10 bg-card/40 backdrop-blur-sm">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 font-headline">
-                <TrendingUp className="h-5 w-5 text-primary" />
-                Recent Wellness Stats
+        <section className="mt-16 animate-in fade-in slide-in-from-bottom-8 duration-1000">
+          <Card className="glass-card border-none rounded-3xl overflow-hidden shadow-2xl">
+            <div className="h-2 bg-gradient-to-r from-primary via-accent to-primary animate-gradient" />
+            <CardHeader className="pt-10">
+              <CardTitle className="flex items-center gap-3 font-headline text-3xl text-white">
+                <TrendingUp className="h-8 w-8 text-primary" />
+                Wellness Insights
               </CardTitle>
             </CardHeader>
-            <CardContent>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
-                <div className="p-6 bg-secondary/30 rounded-xl border border-primary/5">
-                  <p className="text-xs text-muted-foreground uppercase tracking-widest mb-2 font-semibold">Assessment Status</p>
-                  <p className="font-bold text-xl text-primary">Up to date</p>
-                </div>
-                <div className="p-6 bg-secondary/30 rounded-xl border border-primary/5">
-                  <p className="text-xs text-muted-foreground uppercase tracking-widest mb-2 font-semibold">Journal Streak</p>
-                  <p className="font-bold text-xl text-primary">2 Days</p>
-                </div>
-                <div className="p-6 bg-secondary/30 rounded-xl border border-primary/5">
-                  <p className="text-xs text-muted-foreground uppercase tracking-widest mb-2 font-semibold">Next Appointment</p>
-                  <p className="font-bold text-xl text-primary">None scheduled</p>
-                </div>
+            <CardContent className="pb-12">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
+                {[
+                  { label: "Assessment Status", value: "Optimal", color: "text-emerald-400" },
+                  { label: "Journal Streak", value: "2 Days", color: "text-primary" },
+                  { label: "Active Connections", value: "3 Members", color: "text-accent" }
+                ].map((stat, i) => (
+                  <div key={i} className="p-8 bg-white/5 rounded-3xl border border-white/10 hover:bg-white/10 transition-all text-center group">
+                    <p className="text-xs text-muted-foreground uppercase tracking-[0.2em] mb-4 font-bold opacity-70 group-hover:opacity-100">{stat.label}</p>
+                    <p className={`text-3xl font-black ${stat.color} group-hover:scale-110 transition-transform`}>{stat.value}</p>
+                  </div>
+                ))}
               </div>
             </CardContent>
           </Card>

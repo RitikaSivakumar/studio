@@ -4,36 +4,36 @@
 
 @layer base {
   :root {
-    /* Deep Professional Blue Theme */
-    --background: 222 47% 11%;
+    /* Deep "Space Sanctuary" Blue Theme */
+    --background: 222 84% 4.9%;
     --foreground: 210 40% 98%;
     
-    --card: 222 47% 14%;
+    --card: 222 84% 6%;
     --card-foreground: 210 40% 98%;
     
-    --popover: 222 47% 11%;
+    --popover: 222 84% 4.9%;
     --popover-foreground: 210 40% 98%;
     
     --primary: 217 91% 60%;
     --primary-foreground: 222 47% 11%;
     
-    --secondary: 222 47% 20%;
+    --secondary: 222 47% 12%;
     --secondary-foreground: 210 40% 98%;
     
-    --muted: 222 47% 25%;
-    --muted-foreground: 215 20% 65%;
+    --muted: 217 32% 17%;
+    --muted-foreground: 215 20.2% 70%;
     
-    --accent: 217 91% 60%;
+    --accent: 199 89% 48%;
     --accent-foreground: 210 40% 98%;
     
-    --destructive: 0 84% 60%;
+    --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
     
-    --border: 222 47% 25%;
-    --input: 222 47% 25%;
-    --ring: 217 91% 60%;
+    --border: 217 32% 17%;
+    --input: 217 32% 17%;
+    --ring: 224 76% 48%;
     
-    --radius: 0.75rem;
+    --radius: 1rem;
 
     --chart-1: 217 91% 60%;
     --chart-2: 199 89% 48%;
@@ -49,18 +49,31 @@
   }
   body {
     @apply bg-background text-foreground font-body antialiased;
+    background-image: 
+      radial-gradient(at 0% 0%, hsla(217, 91%, 60%, 0.05) 0, transparent 50%),
+      radial-gradient(at 100% 100%, hsla(199, 89%, 48%, 0.05) 0, transparent 50%);
+    background-attachment: fixed;
   }
 }
 
+.glass-card {
+  @apply bg-card/40 backdrop-blur-xl border border-white/5 shadow-[0_8px_32px_0_rgba(0,0,0,0.3)];
+}
+
 .star {
-  @apply absolute bg-white rounded-full opacity-50 animate-twinkle;
+  @apply absolute bg-white rounded-full opacity-30 animate-twinkle;
 }
 
-.galaxy-container {
-  @apply relative overflow-hidden bg-slate-950 min-h-[300px] w-full rounded-xl flex items-center justify-center;
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.2); }
 }
 
-/* Custom scrollbar for deep blue theme */
+.animate-twinkle {
+  animation: twinkle 4s ease-in-out infinite;
+}
+
+/* Smooth scrollbar for blue theme */
 ::-webkit-scrollbar {
   width: 8px;
 }
