@@ -4,44 +4,42 @@
 
 @layer base {
   :root {
-    /* Soft Blue Background #F8FAFC */
-    --background: 210 40% 98%;
-    --foreground: 222 47% 11%;
+    /* Deep Professional Blue Theme */
+    --background: 222 47% 11%;
+    --foreground: 210 40% 98%;
     
-    --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
+    --card: 222 47% 14%;
+    --card-foreground: 210 40% 98%;
     
-    --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
+    --popover: 222 47% 11%;
+    --popover-foreground: 210 40% 98%;
     
-    /* Deep Professional Blue #2563EB */
-    --primary: 221 83% 53%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 222 47% 11%;
     
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 222 47% 11%;
+    --secondary: 222 47% 20%;
+    --secondary-foreground: 210 40% 98%;
     
-    --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 47%;
+    --muted: 222 47% 25%;
+    --muted-foreground: 215 20% 65%;
     
-    /* Bright Accent Blue #3B82F6 */
     --accent: 217 91% 60%;
     --accent-foreground: 210 40% 98%;
     
     --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive-foreground: 210 40% 98%;
     
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 221 83% 53%;
+    --border: 222 47% 25%;
+    --input: 222 47% 25%;
+    --ring: 217 91% 60%;
     
     --radius: 0.75rem;
 
-    --chart-1: 221 83% 53%;
-    --chart-2: 217 91% 60%;
-    --chart-3: 199 89% 48%;
-    --chart-4: 200 80% 60%;
-    --chart-5: 210 40% 96%;
+    --chart-1: 217 91% 60%;
+    --chart-2: 199 89% 48%;
+    --chart-3: 200 80% 60%;
+    --chart-4: 210 40% 96%;
+    --chart-5: 222 47% 25%;
   }
 }
 
@@ -60,4 +58,15 @@
 
 .galaxy-container {
   @apply relative overflow-hidden bg-slate-950 min-h-[300px] w-full rounded-xl flex items-center justify-center;
+}
+
+/* Custom scrollbar for deep blue theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-background;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-primary/20 rounded-full hover:bg-primary/40 transition-colors;
 }

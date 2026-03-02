@@ -47,7 +47,6 @@ export default function ChatPage() {
   const [lastEmotion, setLastEmotion] = useState<string | null>(null);
   const [isMounted, setIsMounted] = useState(false);
   
-  // Camera & Audio states
   const [isCameraActive, setIsCameraActive] = useState(false);
   const [isMicActive, setIsMicActive] = useState(false);
   const [hasCameraPermission, setHasCameraPermission] = useState<boolean | null>(null);
@@ -62,7 +61,6 @@ export default function ChatPage() {
   useEffect(() => {
     setIsMounted(true);
     
-    // Initialize Speech Recognition
     if (typeof window !== 'undefined' && ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window)) {
       const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
       recognitionRef.current = new SpeechRecognition();
@@ -113,7 +111,6 @@ export default function ChatPage() {
         videoRef.current.srcObject = stream;
       }
       
-      // Simulate real-time analysis
       const analysisInterval = setInterval(() => {
         if (!isCameraActive) {
           clearInterval(analysisInterval);
@@ -149,7 +146,6 @@ export default function ChatPage() {
       setIsListening(true);
       recognitionRef.current?.start();
       
-      // Simulate voice analysis
       const analysisInterval = setInterval(() => {
         if (!isMicActive) {
           clearInterval(analysisInterval);
@@ -200,11 +196,11 @@ export default function ChatPage() {
 
   const getEmotionIcon = (emotion?: string) => {
     switch (emotion) {
-      case 'Happiness': return <Smile className="h-4 w-4 text-emerald-500" />;
-      case 'Sadness': return <CloudRain className="h-4 w-4 text-blue-500" />;
-      case 'Stress': return <Zap className="h-4 w-4 text-amber-500" />;
-      case 'Anxiety': return <ShieldAlert className="h-4 w-4 text-rose-500" />;
-      case 'Neutral': return <Meh className="h-4 w-4 text-slate-500" />;
+      case 'Happiness': return <Smile className="h-4 w-4 text-emerald-400" />;
+      case 'Sadness': return <CloudRain className="h-4 w-4 text-blue-400" />;
+      case 'Stress': return <Zap className="h-4 w-4 text-amber-400" />;
+      case 'Anxiety': return <ShieldAlert className="h-4 w-4 text-rose-400" />;
+      case 'Neutral': return <Meh className="h-4 w-4 text-slate-400" />;
       default: return null;
     }
   };
@@ -222,7 +218,7 @@ export default function ChatPage() {
           </div>
           <div className="flex items-center gap-3">
             {lastEmotion && (
-              <Badge variant="outline" className="hidden sm:flex items-center gap-1.5 py-1">
+              <Badge variant="outline" className="hidden sm:flex items-center gap-1.5 py-1 border-primary/30 text-primary">
                 {getEmotionIcon(lastEmotion)}
                 {lastEmotion}
               </Badge>
@@ -231,7 +227,7 @@ export default function ChatPage() {
                <Button 
                 variant={isMicActive ? "default" : "outline"} 
                 size="icon" 
-                className="rounded-full h-10 w-10 relative"
+                className={`rounded-full h-10 w-10 relative ${!isMicActive && 'border-primary/20 text-primary hover:bg-primary/10'}`}
                 onClick={toggleMic}
               >
                 {isMicActive ? <Mic className="h-5 w-5" /> : <MicOff className="h-5 w-5" />}
@@ -240,7 +236,7 @@ export default function ChatPage() {
               <Button 
                 variant={isCameraActive ? "default" : "outline"} 
                 size="icon" 
-                className="rounded-full h-10 w-10"
+                className={`rounded-full h-10 w-10 ${!isCameraActive && 'border-primary/20 text-primary hover:bg-primary/10'}`}
                 onClick={toggleCamera}
               >
                 {isCameraActive ? <Camera className="h-5 w-5" /> : <CameraOff className="h-5 w-5" />}
@@ -250,20 +246,20 @@ export default function ChatPage() {
         </header>
 
         <div className="flex-1 flex flex-col lg:flex-row gap-6">
-          <Card className="flex-1 flex flex-col shadow-sm border-none overflow-hidden min-h-[400px]">
+          <Card className="flex-1 flex flex-col shadow-xl border-primary/10 bg-card/40 overflow-hidden min-h-[400px]">
             <ScrollArea className="flex-1 p-6" viewportRef={scrollRef}>
               <div className="space-y-6">
                 {messages.map((m, i) => (
                   <div key={i} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                     <div className={`flex gap-3 max-w-[85%] ${m.role === 'user' ? 'flex-row-reverse' : 'flex-row'}`}>
-                      <div className={`mt-1 p-2 rounded-full h-fit ${m.role === 'user' ? 'bg-primary/10 text-primary' : 'bg-accent/10 text-accent'}`}>
+                      <div className={`mt-1 p-2 rounded-full h-fit ${m.role === 'user' ? 'bg-primary/20 text-primary' : 'bg-accent/20 text-accent'}`}>
                         {m.role === 'user' ? <User className="h-5 w-5" /> : <Sparkles className="h-5 w-5" />}
                       </div>
                       <div className="space-y-1">
                         <div className={`p-4 rounded-2xl ${
                           m.role === 'user' 
                             ? 'bg-primary text-primary-foreground rounded-tr-none' 
-                            : 'bg-muted/50 text-foreground rounded-tl-none'
+                            : 'bg-secondary text-foreground rounded-tl-none border border-primary/10'
                         }`}>
                           {m.content}
                         </div>
@@ -278,7 +274,7 @@ export default function ChatPage() {
                 ))}
                 {isLoading && (
                   <div className="flex justify-start">
-                    <div className="bg-muted/30 p-4 rounded-2xl rounded-tl-none animate-pulse text-sm text-muted-foreground flex items-center gap-2">
+                    <div className="bg-secondary/50 p-4 rounded-2xl rounded-tl-none animate-pulse text-sm text-muted-foreground flex items-center gap-2 border border-primary/5">
                       <Volume2 className="h-4 w-4 animate-bounce" />
                       Sugam is processing your words...
                     </div>
@@ -287,26 +283,25 @@ export default function ChatPage() {
               </div>
             </ScrollArea>
 
-            <div className="p-4 border-t bg-white">
+            <div className="p-4 border-t border-primary/10 bg-card/60 backdrop-blur-sm">
               <div className="flex gap-2 items-center">
                 <Input 
                   placeholder={isListening ? "Listening to you..." : "Type or speak to Sugam..."}
-                  className="flex-1 border-none bg-muted/30 focus-visible:ring-1 focus-visible:ring-primary h-12 rounded-xl"
+                  className="flex-1 border-primary/20 bg-background/50 focus-visible:ring-1 focus-visible:ring-primary h-12 rounded-xl text-foreground"
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   onKeyDown={(e) => e.key === 'Enter' && handleSend()}
                 />
-                <Button size="icon" className="h-12 w-12 rounded-xl shrink-0" onClick={handleSend} disabled={isLoading}>
+                <Button size="icon" className="h-12 w-12 rounded-xl shrink-0 shadow-lg shadow-primary/20" onClick={handleSend} disabled={isLoading}>
                   <Send className="h-5 w-5" />
                 </Button>
               </div>
             </div>
           </Card>
 
-          {/* Analysis Sidebar */}
           {(isCameraActive || isMicActive) && (
             <div className="w-full lg:w-72 flex flex-col gap-4 animate-in fade-in slide-in-from-right-4 duration-300">
-              <Card className="overflow-hidden border-none shadow-sm">
+              <Card className="overflow-hidden border-primary/10 shadow-xl bg-card/60">
                 <div className="relative aspect-video bg-slate-900 flex items-center justify-center">
                   <video 
                     ref={videoRef} 
@@ -321,16 +316,16 @@ export default function ChatPage() {
                     </div>
                   )}
                 </div>
-                <CardContent className="p-4 bg-white space-y-4">
-                  <h3 className="font-bold text-sm uppercase tracking-wider text-muted-foreground">Sensory Hub</h3>
+                <CardContent className="p-4 space-y-4">
+                  <h3 className="font-bold text-sm uppercase tracking-wider text-primary/70">Sensory Hub</h3>
                   
                   {isCameraActive && (
                     <div className="space-y-2">
                       <div className="flex justify-between items-center text-xs">
                         <span className="text-muted-foreground">Visual Cues</span>
-                        <Badge variant="secondary" className="text-[10px] font-normal">Tracking</Badge>
+                        <Badge variant="secondary" className="text-[10px] font-normal bg-primary/10 text-primary border-none">Tracking</Badge>
                       </div>
-                      <div className="flex items-center gap-2 p-2 bg-muted/30 rounded-lg">
+                      <div className="flex items-center gap-2 p-2 bg-secondary/30 rounded-lg border border-primary/5">
                         {detectedFacialEmotion ? (
                           <>
                             {getEmotionIcon(detectedFacialEmotion)}
@@ -347,9 +342,9 @@ export default function ChatPage() {
                     <div className="space-y-2">
                       <div className="flex justify-between items-center text-xs">
                         <span className="text-muted-foreground">Auditory Tone</span>
-                        <Badge variant="secondary" className="text-[10px] font-normal">Capturing</Badge>
+                        <Badge variant="secondary" className="text-[10px] font-normal bg-primary/10 text-primary border-none">Capturing</Badge>
                       </div>
-                      <div className="flex items-center gap-2 p-2 bg-muted/30 rounded-lg">
+                      <div className="flex items-center gap-2 p-2 bg-secondary/30 rounded-lg border border-primary/5">
                         {detectedVoiceEmotion ? (
                           <>
                             {getEmotionIcon(detectedVoiceEmotion)}
@@ -369,7 +364,8 @@ export default function ChatPage() {
               </Card>
 
               {hasCameraPermission === false && (
-                <Alert variant="destructive">
+                <Alert variant="destructive" className="bg-destructive/10 border-destructive/20 text-destructive">
+                  <ShieldAlert className="h-4 w-4" />
                   <AlertTitle>Camera Access Required</AlertTitle>
                   <AlertDescription>
                     Please allow camera access for the visual emotional feature.

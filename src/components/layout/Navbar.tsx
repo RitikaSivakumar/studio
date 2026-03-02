@@ -35,7 +35,7 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="border-b bg-white sticky top-0 z-50">
+    <nav className="border-b bg-card/50 backdrop-blur-md sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
         <div className="flex items-center gap-8">
           <div className="flex items-center gap-2 cursor-pointer" onClick={() => router.push(`/dashboard/${user.role.toLowerCase()}`)}>
@@ -48,7 +48,7 @@ export default function Navbar() {
               <Button
                 key={link.path}
                 variant="ghost"
-                className={`text-sm rounded-full ${pathname === link.path ? 'text-primary bg-primary/5 font-semibold' : 'text-muted-foreground'}`}
+                className={`text-sm rounded-full ${pathname === link.path ? 'text-primary bg-primary/10 font-semibold' : 'text-muted-foreground'}`}
                 onClick={() => router.push(link.path)}
               >
                 {link.name}
@@ -65,14 +65,14 @@ export default function Navbar() {
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" className="relative h-10 w-10 rounded-full">
-                <Avatar className="h-10 w-10 border border-primary/10">
-                  <AvatarFallback className="bg-primary/10 text-primary">
+                <Avatar className="h-10 w-10 border border-primary/20">
+                  <AvatarFallback className="bg-primary/20 text-primary">
                     {user.name.charAt(0)}
                   </AvatarFallback>
                 </Avatar>
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent className="w-56" align="end" forceMount>
+            <DropdownMenuContent className="w-56 bg-card border-border" align="end" forceMount>
               <DropdownMenuLabel className="font-normal">
                 <div className="flex flex-col space-y-1">
                   <p className="text-sm font-medium leading-none">{user.name}</p>
@@ -80,12 +80,12 @@ export default function Navbar() {
                 </div>
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
-              <DropdownMenuItem onClick={() => router.push(`/dashboard/${user.role.toLowerCase()}`)}>
+              <DropdownMenuItem onClick={() => router.push(`/dashboard/${user.role.toLowerCase()}`)} className="hover:bg-primary/10 cursor-pointer">
                 <User className="mr-2 h-4 w-4" />
                 <span>Portal Home</span>
               </DropdownMenuItem>
               <DropdownMenuSeparator />
-              <DropdownMenuItem onClick={handleLogout} className="text-destructive focus:text-destructive">
+              <DropdownMenuItem onClick={handleLogout} className="text-destructive focus:text-destructive hover:bg-destructive/10 cursor-pointer">
                 <LogOut className="mr-2 h-4 w-4" />
                 <span>Log out</span>
               </DropdownMenuItem>
