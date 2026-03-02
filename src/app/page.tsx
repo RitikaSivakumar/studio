@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Sparkles, LogIn, ChevronRight, ShieldCheck } from 'lucide-react';
+import { Sparkles, ChevronRight, ShieldCheck } from 'lucide-react';
 import { useStore } from '@/lib/store';
 import AuthModal from '@/components/auth/AuthModal';
 
@@ -13,11 +13,13 @@ export default function Home() {
   const { user } = useStore();
   const router = useRouter();
 
-  if (user) {
-    if (user.role === 'USER') router.push('/dashboard/user');
-    else if (user.role === 'DOCTOR') router.push('/dashboard/doctor');
-    else if (user.role === 'NGO') router.push('/dashboard/ngo');
-  }
+  useEffect(() => {
+    if (user) {
+      if (user.role === 'USER') router.push('/dashboard/user');
+      else if (user.role === 'DOCTOR') router.push('/dashboard/doctor');
+      else if (user.role === 'NGO') router.push('/dashboard/ngo');
+    }
+  }, [user, router]);
 
   return (
     <div className="min-h-screen bg-background flex flex-col items-center justify-center p-6">
