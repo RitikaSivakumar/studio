@@ -24,6 +24,24 @@
       "description": "Professional psychologist profile",
       "imageUrl": "https://picsum.photos/seed/doc3/400/400",
       "imageHint": "doctor therapist"
+    },
+    {
+      "id": "relax-forest",
+      "description": "Dense misty forest for meditation",
+      "imageUrl": "https://picsum.photos/seed/forest/800/600",
+      "imageHint": "misty forest"
+    },
+    {
+      "id": "relax-ocean",
+      "description": "Calm ocean waves at sunset",
+      "imageUrl": "https://picsum.photos/seed/ocean/800/600",
+      "imageHint": "calm ocean"
+    },
+    {
+      "id": "relax-stars",
+      "description": "Clear night sky with stars",
+      "imageUrl": "https://picsum.photos/seed/nightsky/800/600",
+      "imageHint": "starry night"
     }
   ]
 }

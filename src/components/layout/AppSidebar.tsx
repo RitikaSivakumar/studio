@@ -1,3 +1,4 @@
+
 'use client';
 
 import * as React from 'react';
@@ -14,7 +15,8 @@ import {
   Settings,
   ShieldCheck,
   Sparkles,
-  ChevronRight
+  ChevronRight,
+  Wind
 } from 'lucide-react';
 
 import {
@@ -43,6 +45,7 @@ export function AppSidebar() {
   const userFeatures = [
     { title: 'Overview', icon: LayoutDashboard, link: '/dashboard/user' },
     { title: 'Self-Checks', icon: ClipboardCheck, link: '/dashboard/user/assessments' },
+    { title: 'Relaxation Hub', icon: Wind, link: '/dashboard/user/relaxation' },
     { title: 'Sugam AI', icon: MessageCircle, link: '/dashboard/user/chat' },
     { title: 'Diary', icon: BookHeart, link: '/dashboard/user/diary' },
     { title: 'Community', icon: Users, link: '/dashboard/user/community' },
